@@ -41,7 +41,7 @@ Both projects use Expo 57, React Native and TypeScript. They came from separate 
 
 The baseline was verified against a fresh GitHub clone. All 52 Android and 56 iOS release manifest entries matched. TypeScript checks and 100 Android plus 109 iOS automated tests passed. Store version and build identifiers matched. The sync did not independently reproduce the store binaries or repeat physical-device testing.
 
-GitHub reported 84 dependency alerts during the push that replaced the old default branch contents. Their applicability to the new baseline is unverified. Apple also displayed a January 15, 2027 deadline for age-rating answers about location sharing and dating. Check whether these items are still open before treating them as current issues.
+GitHub initially reported 84 dependency alerts during the baseline push. The next push reported 220, including 8 critical. These are repository-level counts. Which alerts affect shipped dependencies, development tools or both projects remains unverified. Consult [Dependabot](https://github.com/DeFacto365/Protip365/security/dependabot) if you have access. Apple also displayed a January 15, 2027 deadline for age-rating answers about location sharing and dating. Check whether these items are still open before treating them as current issues.
 
 I haven’t supplied customer interviews, retention, conversion, revenue or acquisition data. Don’t infer commercial performance from the code or store availability. If you lack access to a source, say what you could verify and what remains uncertain.
 
