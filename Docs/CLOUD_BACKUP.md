@@ -13,10 +13,10 @@ Requested by Jack on 2026-12-30 for the version after 3.0.3. One tap saves to th
 
 ## Setup before a build can work
 
-Apple, team 2VNLA63QB4:
+Apple, team 2VNLA63QB4, done 2026-12-30 and checked in the developer account:
 
-1. Create the iCloud container `iCloud.com.protip365.monthly`.
-2. Turn on iCloud for the app ID `com.protip365.monthly` and assign that container. The signing profile must be made again afterwards. Until then, an iPhone build of this branch will fail to sign.
+1. The iCloud container `iCloud.com.protip365.monthly` ("ProTip365 Backups") exists. Apple does not allow deleting containers.
+2. iCloud is on for the app ID `com.protip365.monthly` with only that container. Apple warned that this invalidates the app's existing provisioning profiles, so any new build, including a rebuild of 3.0.3, needs a new profile.
 
 Google Cloud, project `protip365dom` (Jack's choice), done 2026-12-30 and checked in the console, not yet tested on a phone:
 
