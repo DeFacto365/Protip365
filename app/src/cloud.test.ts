@@ -1,0 +1,50 @@
+import {Data} from './domain';
+const data:Data={version:1,onboarded:true,jobs:[{id:'j',name:'Café Ñandú',role:'Server',rate:1875,start:'17:00',end:'23:30',brk:30,color:'#123456'}],shifts:[],settings:{language:'fr',weekStart:1,reminder:false,offset:15,goal:null,name:'Zoé'}};
+const mockNative={authorize:jest.fn(),forgetToken:jest.fn()};
+jest.mock('expo',()=>({requireOptionalNativeModule:()=>mockNative}));
+import {listCloud,readCloud,saveToCloud} from './cloud';
+const mockFetch=jest.fn();
+const reply=(status:number,body:unknown)=>({status,text:async()=>typeof body==='string'?body:JSON.stringify(body)});
+beforeEach(()=>{jest.resetAllMocks();(globalThis as any).fetch=mockFetch;mockNative.authorize.mockResolvedValue('token-1');});
+test('a tap uploads one dated file to the hidden app folder',async()=>{
+  mockFetch.mockResolvedValue(reply(200,{id:'f'}));
+  expect(await saveToCloud(data)).toBe('saved');
+  expect(mockFetch).toHaveBeenCalledTimes(1);
+  const [url,init]=mockFetch.mock.calls[0];
+  expect(url).toContain('https://www.googleapis.com/upload/drive/v3/files?uploadType=multipart');
+  expect(init.headers.Authorization).toBe('Bearer token-1');
+  const boundary=init.headers['Content-Type'].split('boundary=')[1];
+  const parts=init.body.split(`--${boundary}`);
+  expect(parts).toHaveLength(4);expect(parts[3]).toBe('--');
+  const content=(p:string)=>JSON.parse(p.split('\r\n\r\n')[1]);
+  expect(content(parts[1])).toEqual({name:expect.stringMatching(/^protip365-backup-.*Z\.json$/),parents:['appDataFolder']});
+  expect(content(parts[2])).toEqual(data);
+});
+test('the list covers every page, newest first, and asks for the account only once',async()=>{
+  mockFetch.mockResolvedValueOnce(reply(200,{files:[{id:'old',name:'protip365-backup-2026-01-02T03-04-05-006Z.json'}],nextPageToken:'p 2'})).mockResolvedValueOnce(reply(200,{files:[{id:'new',name:'protip365-backup-2026-12-30T17-00-00-000Z.json'},{id:'z',name:'other.json'}]}));
+  expect((await listCloud(true)).map(b=>b.id)).toEqual(['new','old']);
+  expect(mockFetch.mock.calls[0][0]).toContain('spaces=appDataFolder');
+  expect(mockFetch.mock.calls[1][0]).toContain('pageToken=p%202');
+  expect(mockNative.authorize.mock.calls).toEqual([[true],[false]]);
+});
+test('a stale permission is renewed once, then reported',async()=>{
+  mockNative.authorize.mockResolvedValueOnce('stale').mockResolvedValueOnce('fresh');
+  mockFetch.mockResolvedValueOnce(reply(401,'')).mockResolvedValueOnce(reply(200,JSON.stringify(data)));
+  expect(await readCloud('a/b')).toEqual(data);
+  expect(mockNative.forgetToken).toHaveBeenCalledWith('stale');
+  expect(mockFetch.mock.calls[1][0]).toContain('/a%2Fb?alt=media');
+  expect(mockFetch.mock.calls[1][1].headers.Authorization).toBe('Bearer fresh');
+  mockNative.authorize.mockResolvedValue('t');mockFetch.mockResolvedValue(reply(401,''));
+  await expect(listCloud()).rejects.toMatchObject({code:'cloud_failed'});
+  expect(mockFetch).toHaveBeenCalledTimes(4);
+});
+test('no connection, full Drive and refusal are told apart',async()=>{
+  mockFetch.mockRejectedValueOnce(new TypeError('Network request failed'));
+  await expect(saveToCloud(data)).rejects.toMatchObject({code:'cloud_offline'});
+  mockFetch.mockResolvedValueOnce(reply(403,{error:{errors:[{reason:'storageQuotaExceeded'}]}}));
+  await expect(saveToCloud(data)).rejects.toMatchObject({code:'cloud_full'});
+  mockNative.authorize.mockRejectedValueOnce({code:'cloud_cancelled'});
+  await expect(saveToCloud(data)).rejects.toMatchObject({code:'cloud_cancelled'});
+  expect(mockFetch).toHaveBeenCalledTimes(2);
+});
+test.each(['{',JSON.stringify({...data,version:9})])('a damaged backup is refused',async raw=>{mockFetch.mockResolvedValue(reply(200,raw));await expect(readCloud('x')).rejects.toMatchObject({code:'cloud_invalid'});});

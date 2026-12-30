@@ -11,6 +11,7 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.protip365.monthly",
+      "usesIcloudStorage": true,
       "appleTeamId": "2VNLA63QB4",
       "infoPlist": {
         "CFBundleAllowMixedLocalizations": true
@@ -59,6 +60,7 @@
       ],
       "expo-secure-store",
       "expo-localization",
+      "expo-document-picker",
       "@react-native-community/datetimepicker",
       "expo-sharing",
       [

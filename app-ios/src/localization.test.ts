@@ -11,3 +11,10 @@ test('every app caption has Spanish on both stores', () => {
 test('Spanish backup language passes validation', () => {
   expect(validData({version:1,onboarded:false,jobs:[],shifts:[],settings:{language:'es',weekStart:1,reminder:false,offset:15,goal:null,name:''}})).toBe(true);
 });
+test('iPhone wording says iCloud and never Google Drive', () => {
+  for (const key of Object.keys(copy) as CopyKey[]) {
+    if (key === 'cloudAccount') continue; // Android only
+    for (const language of ['fr', 'en', 'es'] as const) expect(text(key, language, 'ios')).not.toContain('Google');
+  }
+  expect(text('cloudSaved', 'en', 'ios')).toContain('iCloud');
+});

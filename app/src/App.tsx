@@ -1,3 +1,4 @@
+import {CloudBackup, canChooseAccount, cloudAvailable, cloudFailure, listCloud, readCloud, saveToCloud} from "./cloud";
 import {rememberLanguage} from './language';
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
@@ -98,7 +99,8 @@ type Screen =
   | "hours"
   | "tips"
   | "saved"
-  | "statement";
+  | "statement"
+  | "restore";
 const systemConfirm = (
   title: string,
   message: string,
@@ -151,7 +153,10 @@ function Main() {
     [to, B] = useState(""),
     [goal, G] = useState(""),
     [notice, N] = useState(""),
-    [nameDraft, ND] = useState("");
+    [nameDraft, ND] = useState(""),
+    [saving, setSaving] = useState(false),
+    [backups, setBackups] = useState<CloudBackup[] | null>(null),
+    [listProblem, setListProblem] = useState<CopyKey | null>(null);
 
   const [confirmation, setConfirmation] = useState<{
     title: string;
@@ -226,8 +231,86 @@ function Main() {
   const safe = (fn: () => Promise<void>, failure: CopyKey = "storageError") => {
     Q(true);
     void fn()
-      .catch(error => {if (error?.message !== 'access_required') Alert.alert(t("error"), t(failure));})
+      .catch(error => {if (!['access_required', 'copy_not_kept'].includes(error?.message)) Alert.alert(t("error"), t(failure));})
       .finally(() => Q(false));
+  };
+  const cloudCopy = (error: unknown): CopyKey | null =>
+    ({
+      cloud_cancelled: null,
+      cloud_off: "cloudOff",
+      cloud_offline: "cloudOffline",
+      cloud_full: "cloudFull",
+      cloud_invalid: "cloudInvalid",
+      cloud_failed: "cloudFailed",
+    } as const)[cloudFailure(error)];
+  const cloudProblem = (error: unknown) => {
+    const key = cloudCopy(error);
+    if (key) Alert.alert(t("error"), t(key));
+  };
+  const backUp = async () => {
+    const current = reference.current;
+    if (!current) return;
+    if (!cloudAvailable()) return backup(current);
+    setSaving(true);
+    try {
+      const state = await saveToCloud(current);
+      Alert.alert(t("backup"), t(state === "saved" ? "cloudSaved" : "cloudWaiting"));
+    } catch (error) {
+      cloudProblem(error);
+    } finally {
+      setSaving(false);
+    }
+  };
+  const findBackups = async (chooseAccount = false) => {
+    setBackups(null);
+    setListProblem(null);
+    try {
+      setBackups(await listCloud(chooseAccount));
+    } catch (error) {
+      setListProblem(cloudCopy(error) ?? "cloudConnect");
+    }
+  };
+  const openRestore = () => {
+    if (!cloudAvailable()) {
+      safe(restoreFile, "restoreError");
+      return;
+    }
+    S("restore");
+    safe(findBackups);
+  };
+  // Every restore asks first, then keeps a copy of the current records before replacing them.
+  const replaceWith = async (restored: Data, keepCopy: (current: Data) => Promise<unknown>) => {
+    if (!(await confirm(t("restore"), t("restoreConfirm"), t("continue"), t("cancel")))) return;
+    const current = reference.current;
+    if (current) await keepCopy(current);
+    await commit(restored, true);
+    G(restored.settings.goal === null ? "" : (restored.settings.goal / 100).toFixed(2));
+    ND(restored.settings.name);
+    S(restored.onboarded ? "home" : "welcome");
+  };
+  const restoreFile = async () => {
+    const restored = await readBackup();
+    if (restored) await replaceWith(restored, backup);
+  };
+  const restoreCloud = async (id: string) => {
+    let restored: Data;
+    try {
+      restored = await readCloud(id);
+    } catch (error) {
+      cloudProblem(error);
+      return;
+    }
+    await replaceWith(restored, async (current) => {
+      // A new phone has nothing to keep, and an empty copy would only clutter the list.
+      if (current.jobs.length || current.shifts.length || current.legacyArchive) {
+        try {
+          await saveToCloud(current);
+        } catch (error) {
+          cloudProblem(error);
+          throw new Error("copy_not_kept");
+        }
+      }
+    });
   };
   const updateSettings = async (values: Partial<Data["settings"]>) => {
     if (data)
@@ -304,7 +387,9 @@ function Main() {
   }, [screen]);
   const goBack = () =>
     S(
-      screen === "saved"
+      screen === "restore" && data?.onboarded
+        ? "me"
+        : screen === "saved"
         ? "tips"
         : screen === "tips"
         ? "hours"
@@ -516,29 +601,7 @@ function Main() {
             secondary
             label={t("restore")}
             disabled={busy}
-            onPress={() =>
-              safe(async () => {
-                const restored = await readBackup();
-                if (
-                  restored &&
-                  (await confirm(
-                    t("restore"),
-                    t("restoreConfirm"),
-                    t("continue"),
-                    t("cancel"),
-                  ))
-                ) {
-                  await backup(data);
-                  await commit(restored, true);
-                  G(
-                    restored.settings.goal === null
-                      ? ""
-                      : (restored.settings.goal / 100).toFixed(2),
-                  );
-                  S(restored.onboarded ? "home" : "welcome");
-                }
-              }, "restoreError")
-            }
+            onPress={openRestore}
           />
         </>
       );
@@ -1147,36 +1210,22 @@ function Main() {
           <Button
             secondary
             disabled={busy}
-            label={t("backup")}
-            onPress={() => safe(() => backup(data), "exportError")}
+            label={t(saving ? "cloudSaving" : "backup")}
+            onPress={() => safe(backUp, "exportError")}
           />
+          {cloudAvailable() && (
+            <Button
+              secondary
+              disabled={busy}
+              label={t("saveFile")}
+              onPress={() => safe(() => backup(data), "exportError")}
+            />
+          )}
           <Button
             secondary
             disabled={busy}
             label={t("restore")}
-            onPress={() =>
-              safe(async () => {
-                const restored = await readBackup();
-                if (
-                  restored &&
-                  (await confirm(
-                    t("restore"),
-                    t("restoreConfirm"),
-                    t("continue"),
-                    t("cancel"),
-                  ))
-                ) {
-                  await backup(data);
-                  await commit(restored, true);
-                  G(
-                    restored.settings.goal === null
-                      ? ""
-                      : (restored.settings.goal / 100).toFixed(2),
-                  );
-                  S("home");
-                }
-              }, "restoreError")
-            }
+            onPress={openRestore}
           />
           <Txt kind="section">{t("settings")}</Txt>
           <LockSettings language={data.settings.language} />
@@ -1261,6 +1310,38 @@ function Main() {
               }
             />
           ))}
+        </>
+      );
+      break;
+    case "restore":
+      content = (
+        <>
+          <Txt kind="title">{t("restore")}</Txt>
+          <Txt>{t(listProblem ?? (backups === null ? "cloudLoading" : backups.length ? "cloudList" : "cloudEmpty"))}</Txt>
+          {backups === null && !listProblem && <ActivityIndicator color={C.green} />}
+          {backups?.map((b) => (
+            <Button
+              key={b.id}
+              disabled={busy}
+              label={b.savedAt.toLocaleString(
+                data.settings.language === "fr" ? "fr-CA" : data.settings.language === "es" ? "es-MX" : "en-CA",
+                { dateStyle: "long", timeStyle: "short" },
+              )}
+              onPress={() => safe(() => restoreCloud(b.id))}
+            />
+          ))}
+          {(!!listProblem || backups?.length === 0) && (
+            <Button secondary disabled={busy} label={t("cloudRetry")} onPress={() => safe(findBackups)} />
+          )}
+          {canChooseAccount && (
+            <Button secondary disabled={busy} label={t("cloudAccount")} onPress={() => safe(() => findBackups(true))} />
+          )}
+          <Button
+            secondary
+            disabled={busy}
+            label={t("restoreFile")}
+            onPress={() => safe(restoreFile, "restoreError")}
+          />
         </>
       );
       break;

@@ -17,6 +17,8 @@ jest.mock('lucide-react-native',()=>new Proxy({}, {get:(_,k)=>String(k)}));
 jest.mock('expo-status-bar',()=>({StatusBar:'StatusBar'}));
 jest.mock('./storage',()=>({fresh:()=>mockData,load:async()=>mockData,save:(d:Data)=>mockSave(d)}));
 jest.mock('./platform',()=>({reminders:async()=>{},onReminder:()=>()=>{},csv:jest.fn(),backup:jest.fn(),permission:jest.fn(),readBackup:jest.fn(),shareFile:jest.fn(),statement:jest.fn(),RQ:'https://example.org'}));
+const mockCloud={available:true,save:jest.fn(),list:jest.fn(),read:jest.fn()};
+jest.mock('./cloud',()=>({cloudAvailable:()=>mockCloud.available,canChooseAccount:true,cloudFailure:(e:any)=>e?.code??'cloud_failed',saveToCloud:(d:any)=>mockCloud.save(d),listCloud:(c:any)=>mockCloud.list(c),readCloud:(id:string)=>mockCloud.read(id)}));
 jest.mock('./ui',()=>({Button:'Button',Card:'Card',Chips:'Chips',Field:'Field',Leaf:'Leaf',Logo:'Logo',Toggle:'Toggle',Txt:'Txt',C:{},s:{}}));
 jest.mock('./forms',()=>({DateField:'DateField',HoursForm:'HoursForm',JobForm:'JobForm',TipsForm:'TipsForm'}));
 jest.mock('./SuggestionButton',()=>({SuggestionButton:'SuggestionButton'}));
@@ -25,7 +27,7 @@ jest.mock('./security/LockGate',()=>({LockGate:({children}:any)=>children}));
 jest.mock('./KeyboardDismissBar',()=>({KeyboardDismissBar:()=>null}));
 jest.mock('./billing/access',()=>({BillingHost:()=>null,AccessSheet:'AccessSheet',useAccess:Object.assign(()=>mockAccess,{getState:()=>mockAccess})}));
 import App from './App';
-import {Linking} from 'react-native';
+import {Alert, Linking} from 'react-native';
 const {act,create}=require('react-test-renderer');
 (globalThis as any).IS_REACT_ACT_ENVIRONMENT=true;
 let tree:any;
@@ -139,4 +141,98 @@ test.each(['2026-10-15', '2026-10-16'])('a shift planned for Oct 15 accepts tips
   expect(result.shifts).toHaveLength(plannedData.shifts.length);
   expect(result.shifts.filter(s => s.id === planned.id)).toHaveLength(1);
   expect(result.shifts.find(s => s.id === planned.id)).toMatchObject({date:'2026-10-15',cash:4550,planned:false,status:'worked'});
+});
+
+describe('cloud backup', () => {
+  const lastAlert = () => (Alert.alert as jest.Mock).mock.calls.at(-1)!;
+  const answer = async (label: string) => { await act(async () => lastAlert()[2].find((b:any) => b.text === label).onPress()); };
+  const buttons = () => tree.root.findAll((x:any) => x.type === 'Button').map((x:any) => x.props.label);
+  const pickFirst = async () => { await press(buttons().find((l:string) => /2026/.test(l))!); };
+  const restored = () => ({...mockData, shifts:[{...shift,id:'from-cloud'}], settings:{...mockData.settings,name:'Zoe'}});
+  beforeEach(() => {
+    mockCloud.available = true;
+    mockCloud.save.mockReset().mockResolvedValue('saved');
+    mockCloud.list.mockReset().mockResolvedValue([{id:'b1',savedAt:new Date('2026-10-04T12:00:00Z')}]);
+    mockCloud.read.mockReset().mockImplementation(async () => restored());
+  });
+  test('nothing is saved to the cloud until the button is tapped', async () => {
+    await tab('Me');
+    expect(mockCloud.save).not.toHaveBeenCalled();
+    await press('Back up my data');
+    expect(mockCloud.save).toHaveBeenCalledTimes(1);
+    expect(mockCloud.save).toHaveBeenCalledWith(mockData);
+    expect(lastAlert()[1]).toContain('is backed up');
+  });
+  test('an expired trial can still back up and restore', async () => {
+    mockAccess.canWrite = false;
+    await tab('Me'); await press('Back up my data');
+    expect(mockCloud.save).toHaveBeenCalledTimes(1);
+    await press('Restore a backup'); await pickFirst(); await answer('Continue');
+    expect(mockSave).toHaveBeenCalledTimes(1);
+  });
+  test('restore asks first, keeps a copy of current records, then replaces them', async () => {
+    await tab('Me'); await press('Restore a backup'); await pickFirst();
+    expect(mockSave).not.toHaveBeenCalled();
+    await answer('Cancel');
+    expect(mockCloud.save).not.toHaveBeenCalled(); expect(mockSave).not.toHaveBeenCalled();
+    await pickFirst(); await answer('Continue');
+    expect(mockCloud.read).toHaveBeenLastCalledWith('b1');
+    expect(mockCloud.save).toHaveBeenCalledWith(mockData);
+    expect(mockSave.mock.calls.at(-1)![0].shifts[0].id).toBe('from-cloud');
+    expect(mockCloud.save.mock.invocationCallOrder[0]).toBeLessThan(mockSave.mock.invocationCallOrder[0]);
+  });
+  test('current records stay when the safety copy or the download fails', async () => {
+    await tab('Me'); await press('Restore a backup');
+    mockCloud.save.mockRejectedValueOnce({code:'cloud_full'});
+    await pickFirst(); await answer('Continue');
+    expect(lastAlert()[1]).toContain('is full'); expect(mockSave).not.toHaveBeenCalled();
+    mockCloud.read.mockRejectedValueOnce({code:'cloud_invalid'});
+    await pickFirst();
+    expect(lastAlert()[1]).toContain('can’t be read'); expect(mockSave).not.toHaveBeenCalled();
+  });
+  test('closing the Google screen shows no error', async () => {
+    mockCloud.save.mockRejectedValueOnce({code:'cloud_cancelled'});
+    await tab('Me'); await press('Back up my data');
+    expect(Alert.alert).not.toHaveBeenCalled();
+  });
+  test('an empty or unreachable list says so, retries, and still offers a file', async () => {
+    mockCloud.list.mockResolvedValueOnce([]);
+    await tab('Me'); await press('Restore a backup');
+    expect(JSON.stringify(tree.toJSON())).toContain('No backups found');
+    mockCloud.list.mockRejectedValueOnce({code:'cloud_offline'});
+    await press('Look again');
+    expect(JSON.stringify(tree.toJSON())).toContain('Check your Internet');
+    expect(buttons()).toContain('Restore from a file');
+    mockCloud.list.mockRejectedValueOnce({code:'cloud_cancelled'});
+    await press('Look again');
+    expect(JSON.stringify(tree.toJSON())).toContain('to see your backups');
+    await press('Look again');
+    expect(buttons().some((l:string) => /2026/.test(l))).toBe(true);
+  });
+  test('a new phone restores from the welcome screen without saving an empty copy', async () => {
+    const full = restored();
+    mockCloud.read.mockResolvedValue(full);
+    await act(async () => tree.unmount());
+    mockData = {...mockData, onboarded:false, jobs:[], shifts:[]};
+    await act(async () => { tree = create(React.createElement(App)); });
+    await press('Restore a backup'); await pickFirst(); await answer('Continue');
+    expect(mockCloud.save).not.toHaveBeenCalled();
+    expect(mockSave.mock.calls.at(-1)![0]).toEqual(full);
+    expect(tree.root.findAllByProps({accessibilityLabel:'Home'}).length).toBeGreaterThan(0);
+  });
+  test('files still work, and are the only way when there is no cloud', async () => {
+    const platform = jest.requireMock('./platform');
+    platform.backup.mockResolvedValue(undefined);
+    await tab('Me'); await press('Save a file instead');
+    expect(platform.backup).toHaveBeenCalledWith(mockData); expect(mockCloud.save).not.toHaveBeenCalled();
+    platform.readBackup.mockResolvedValueOnce(restored());
+    await press('Restore a backup'); await press('Restore from a file'); await answer('Continue');
+    expect(platform.backup).toHaveBeenCalledTimes(2);
+    expect(mockSave.mock.calls.at(-1)![0].shifts[0].id).toBe('from-cloud');
+    mockCloud.available = false;
+    await tab('Me');
+    expect(buttons()).not.toContain('Save a file instead');
+    await press('Back up my data');
+    expect(platform.backup).toHaveBeenCalledTimes(3); expect(mockCloud.save).not.toHaveBeenCalled();
+  });
 });
