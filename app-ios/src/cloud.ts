@@ -55,17 +55,17 @@ type Native = {
 const native = requireOptionalNativeModule<Native>("ProTipCloud");
 export const cloudAvailable = () => native !== null;
 export const canChooseAccount = false;
-const module = () => {
+const iCloud = () => {
   if (!native) throw new CloudError("cloud_off");
   return native;
 };
 /** "waiting" means iCloud has the file queued on this phone but not uploaded yet. */
 export async function saveToCloud(data: Data): Promise<"saved" | "waiting"> {
-  return (await module().save(backupName(new Date()), JSON.stringify(data))) ? "saved" : "waiting";
+  return (await iCloud().save(backupName(new Date()), JSON.stringify(data))) ? "saved" : "waiting";
 }
 export async function listCloud(_chooseAccount = false): Promise<CloudBackup[]> {
-  return dated((await module().list()).map((name) => ({ id: name, name })));
+  return dated((await iCloud().list()).map((name) => ({ id: name, name })));
 }
 export async function readCloud(id: string): Promise<Data> {
-  return parse(await module().read(id));
+  return parse(await iCloud().read(id));
 }
