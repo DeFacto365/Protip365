@@ -132,3 +132,7 @@ body.landing{background:var(--bg);--ink3:#6B564C;--green:#4F6045}
 .lp-pricing .lp-btn{display:inline-flex}
 .lp-pricing-link{display:inline-block;color:var(--green-dark,var(--ink));font-weight:600;margin:0 0 24px;text-underline-offset:4px}
 @media(max-width:800px){.lp-price-grid{grid-template-columns:1fr}.lp-price-card{padding:26px}.lp-price-card .lp-price{font-size:34px}}
+
+/* Localized lifestyle campaign: show the full photo and caption without cropping. */
+.lp-hero-photo{width:100%;max-width:440px;justify-self:center}
+.lp-hero-photo img{display:block;width:100%;height:auto;border-radius:28px}

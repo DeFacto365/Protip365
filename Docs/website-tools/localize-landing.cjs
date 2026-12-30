@@ -17,7 +17,6 @@ const rows = [
 ['Your shifts.','Tes quarts.','Tus turnos.'],['Your tips.','Tes pourboires.','Tus propinas.'],
 ['Tips, hours and pay for all your jobs in one place. Free, private, and fast.','Pourboires, heures et revenus de tous tes emplois au même endroit. Gratuit, privé et rapide.','Propinas, horas e ingresos de todos tus trabajos en un solo lugar. Gratis, privado y rápido.'],
 ['Get started','Commencer','Empezar'],
-['I already use another app','J’utilise déjà une autre appli','Ya uso otra app'],
 ['No account needed. Your data stays on your phone.','Aucun compte requis. Tes données restent sur ton téléphone.','No necesitas una cuenta. Tus datos quedan en tu teléfono.'],
 ['Where do you work?','Où travailles-tu ?','¿Dónde trabajas?'],
 ['Employer name','Nom de l’employeur','Nombre del empleador'],

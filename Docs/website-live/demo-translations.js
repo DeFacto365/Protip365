@@ -91,11 +91,6 @@ window.DEMO_ROWS = [
     "Empezar"
   ],
   [
-    "I already use another app",
-    "J’utilise déjà une autre appli",
-    "Ya uso otra app"
-  ],
-  [
     "No account needed. Your data stays on your phone.",
     "Aucun compte requis. Tes données restent sur ton téléphone.",
     "No necesitas una cuenta. Tus datos quedan en tu teléfono."
@@ -739,11 +734,6 @@ window.DEMO_ROWS = [
     "User flow",
     "Parcours utilisateur",
     "Recorrido de usuario"
-  ],
-  [
-    "Demo: import preview from ServerLife, TipKeepr or CSV",
-    "Démo : aperçu d’import depuis ServerLife, TipKeepr ou CSV",
-    "Demo: vista previa de importación desde ServerLife, TipKeepr o CSV"
   ],
   [
     "Demo: annual summary preview by employer",

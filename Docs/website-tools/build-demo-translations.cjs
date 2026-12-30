@@ -18,7 +18,6 @@ const extra=[
  ['Interactive demo · ← back to home','Démo interactive · ← retour à l’accueil','Demo interactiva · ← volver al inicio'],
  ['Tap anything in the phone. Logging a shift really updates the totals.','Touche les éléments du téléphone. Enregistrer un quart met réellement à jour les totaux.','Toca los elementos del teléfono. Registrar un turno actualiza los totales.'],
  ['User flow','Parcours utilisateur','Recorrido de usuario'],
- ['Demo: import preview from ServerLife, TipKeepr or CSV','Démo : aperçu d’import depuis ServerLife, TipKeepr ou CSV','Demo: vista previa de importación desde ServerLife, TipKeepr o CSV'],
  ['Demo: annual summary preview by employer','Démo : aperçu du sommaire annuel par employeur','Demo: vista previa del resumen anual por empleador'],
  ['Demo: PDF sharing preview','Démo : aperçu du partage PDF','Demo: vista previa para compartir PDF']
 ];
