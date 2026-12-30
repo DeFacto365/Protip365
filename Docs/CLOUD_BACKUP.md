@@ -18,13 +18,13 @@ Apple, team 2VNLA63QB4:
 1. Create the iCloud container `iCloud.com.protip365.monthly`.
 2. Turn on iCloud for the app ID `com.protip365.monthly` and assign that container. The signing profile must be made again afterwards. Until then, an iPhone build of this branch will fail to sign.
 
-Google Cloud, project `protip365dom` (Jack's choice):
+Google Cloud, project `protip365dom` (Jack's choice), done 2026-12-30 and checked in the console, not yet tested on a phone:
 
-1. Turn on the Google Drive API.
-2. Branding: app name, support email, home page, privacy and terms links, authorized domain `protip365.com`.
-3. Audience: External. Data access: add only `.../auth/drive.appdata` (non-sensitive, so no scope review).
-4. Create Android clients for `com.defacto365.protip365`, one for each signing certificate SHA-1: the Play app signing key, the upload key, and a debug key if one is used for tests.
-5. Publish the app so the status is "In production". In "Testing" only listed people can connect.
+1. Google Drive API is on.
+2. Branding: name ProTip365, support email `defacto365@gmail.com`, home page, privacy and terms links, authorized domain `protip365.com`. No logo, because a logo needs a Google review.
+3. Audience: External, status "In production". Data access: only `.../auth/drive.appdata` (non-sensitive). Google shows that no verification is required for data access.
+4. Two Android clients for `com.defacto365.protip365`: "Google Play" (Play app signing key, SHA-1 `7A:2B:33:E3:0C:1B:8A:BF:66:1E:5E:14:23:38:61:59:91:D7:72:36`) and "test builds" (upload key). A build signed with any other key, such as a debug key, needs its own client.
+5. Optional, not done: verify branding. Until then Google does not show the app name on its consent screen.
 
 No client ID or key goes in the code.
 
