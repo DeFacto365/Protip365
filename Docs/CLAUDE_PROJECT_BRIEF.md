@@ -21,11 +21,11 @@ For a concrete check, imagine six paid hours at $15 per hour, $40 cash tips, $60
 
 ## Where to look
 
-[GitHub repository](https://github.com/DeFacto365/Protip365) · [Frozen source baseline](https://github.com/DeFacto365/Protip365/tree/f41471e9aadbb0229f7408a77e6a388682cc3bc9) · [Public website](https://www.protip365.com/)
+[GitHub repository](https://github.com/DeFacto365/Protip365) · [Original 3.0.2 release snapshots](https://github.com/DeFacto365/Protip365/tree/f41471e9aadbb0229f7408a77e6a388682cc3bc9) · [Public website](https://www.protip365.com/)
 
 The following release details were checked on December 30, 2026. If reading this later, identify the revision you inspected and flag anything that has changed.
 
-| Platform | Production release | Source on main | Store evidence |
+| Platform | Production release | Development folder | Store evidence |
 | --- | --- | --- | --- |
 | Android | 3.0.2, code 16 | [app](../app/) | [Google Play](https://play.google.com/store/apps/details?id=com.defacto365.protip365) · Console showed 100% rollout |
 | iOS | 3.0.2, build 5 | [app-ios](../app-ios/) | [App Store](https://apps.apple.com/app/id6751759695) · App Store Connect showed Ready for Distribution |
@@ -37,11 +37,27 @@ Both projects use Expo 57, React Native and TypeScript. They came from separate 
 3. Review `src/billing/`, `src/security/` and `src/legacy.ts` for purchase, lock and upgrade behavior. The repository also contains historical Supabase material. Verify actual usage from the app before drawing conclusions.
 4. For positioning, compare [store copy](app-store/listing-copy.json), [marketing assets](marketing/) and [website files](website-live/) with the public pages. Local drafts may differ from published material.
 
-## Evidence and uncertainty
+## Dependency fixes on December 30, 2026
 
-The baseline was verified against a fresh GitHub clone. All 52 Android and 56 iOS release manifest entries matched. TypeScript checks and 100 Android plus 109 iOS automated tests passed. Store version and build identifiers matched. The sync did not independently reproduce the store binaries or repeat physical-device testing.
+**Use the [patched development baseline](https://github.com/DeFacto365/Protip365/tree/d548b075ef9297a3f6bfd6f1f06355a7485d54dd) for future work.** The live store builds above predate these changes. The original release manifests matched all 52 Android and 56 iOS entries at commit `f41471e`. Use that commit for historical comparisons because the dependency files have since changed.
 
-GitHub initially reported 84 dependency alerts during the baseline push. The next push reported 220, including 8 critical. These are repository-level counts. Which alerts affect shipped dependencies, development tools or both projects remains unverified. Consult [Dependabot](https://github.com/DeFacto365/Protip365/security/dependabot) if you have access. Apple also displayed a January 15, 2027 deadline for age-rating answers about location sharing and dating. Check whether these items are still open before treating them as current issues.
+1. [Critical fixes](https://github.com/DeFacto365/Protip365/commit/e63e4b5) updated cross-spawn, Handlebars and shell-quote. The eight critical alerts represented four advisories across two projects. The identified paths involved build, test and debugging tools. The review did not establish a critical attack path through normal app use.
+2. [Remaining fixes](https://github.com/DeFacto365/Protip365/commit/d548b075ef9297a3f6bfd6f1f06355a7485d54dd) updated Expo tooling and transitive dependencies, removed the unused Expo Router and jest-expo packages, and scoped overrides for css-select, uuid and minimatch to their parent packages. Both projects stayed on Expo SDK 57. Only the two package manifests and their lockfiles changed.
+
+[GitHub Dependabot](https://github.com/DeFacto365/Protip365/security/dependabot) marked all 220 original alerts fixed, including 8 critical, 108 high, 80 moderate and 24 low. Zero general vulnerability alerts remained open at verification. All 361 tracked files matched a fresh GitHub clone.
+
+| Post-update check | Android | iOS |
+| --- | --- | --- |
+| Clean install and TypeScript | Passed | Passed |
+| Regression tests | 100 of 100 passed | 109 of 109 passed |
+| Production JavaScript bundle export | Passed | Passed |
+| npm audit on fresh clone | 0 vulnerabilities reported | 0 vulnerabilities reported |
+
+**Release checks still outstanding.** No signed native builds, physical-device regression tests or store submissions were performed for this update. Before recommending release, consider the remaining compatibility risk from the overrides and the need to verify upgrades with existing records and purchases.
+
+## Other open questions
+
+Apple displayed a January 15, 2027 deadline for age-rating answers about location sharing and dating. Check whether the answers are still outstanding.
 
 I haven’t supplied customer interviews, retention, conversion, revenue or acquisition data. Don’t infer commercial performance from the code or store availability. If you lack access to a source, say what you could verify and what remains uncertain.
 
