@@ -1,0 +1,33 @@
+# ProTip365
+
+> ProTip365 is a tip and shift tracker app for iPhone and Android. It is made for servers, bartenders and anyone who works for tips. Users log hours, cash tips, card tips, tip pool shares and tip-outs, and see net tips, wages and earnings per hour by week, month and year.
+
+## Facts
+
+- Platforms: iPhone and iPad (iOS 16.4 or later) and Android
+- Languages: English, Spanish and French
+- Trial: 7 days free, no payment method needed, never turns into a subscription by itself
+- Price in the United States: US$2.99 per month, or US$19.99 once for lifetime access
+- Price in Canada: CAD $4.19 per month, or CAD $19.99 once for lifetime access
+- Prices vary by country. The App Store or Google Play shows the local price.
+- After the trial, existing records can still be viewed and exported. Adding or editing shifts needs monthly or lifetime access.
+- Account: none. No sign-up, no email, no connection to an employer.
+- Privacy: records are stored on the phone and are not uploaded to ProTip365.
+- Exports: PDF tip statement, year summary, CSV file, backup file
+- Other features: more than one job, planned shifts in a calendar, weekly tip goal, end-of-shift reminder, passcode and biometric lock
+- What it does not do: it does not run payroll, calculate taxes or file documents, and records do not sync between devices
+- Support: info@protip365.com
+
+## Pages
+
+- [Home, English](https://www.protip365.com/): features, prices and common questions
+- [Home, Spanish](https://www.protip365.com/es/): the same page in Spanish
+- [Home, French](https://www.protip365.com/fr/): the same page in French
+- [Support](https://www.protip365.com/support/): help with records, purchases and backups
+- [Privacy policy](https://www.protip365.com/privacy/)
+- [Terms](https://www.protip365.com/terms/)
+
+## Download
+
+- [App Store](https://apps.apple.com/app/protip365/id6751759695)
+- [Google Play](https://play.google.com/store/apps/details?id=com.defacto365.protip365)
