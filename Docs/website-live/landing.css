@@ -136,3 +136,12 @@ body.landing{background:var(--bg);--ink3:#6B564C;--green:#4F6045}
 /* Localized lifestyle campaign: show the full photo and caption without cropping. */
 .lp-hero-photo{width:100%;max-width:440px;justify-self:center}
 .lp-hero-photo img{display:block;width:100%;height:auto;border-radius:28px}
+
+/* Search friendly heading line and FAQ */
+.lp-kicker{display:block;font-family:"Work Sans",system-ui,sans-serif;font-size:14px;font-weight:600;line-height:1.4;letter-spacing:.06em;color:var(--green);margin-bottom:18px}
+.lp-faq{scroll-margin-top:96px}
+.lp-faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 48px;margin-top:32px}
+.lp-faq-item h3{font-family:var(--display);font-size:22px;line-height:1.25;font-weight:500;margin:0 0 8px}
+.lp-faq-item p{color:var(--ink2);font-size:16px;line-height:1.65;max-width:60ch}
+@media(max-width:760px){.lp-faq-list{grid-template-columns:1fr;gap:26px}}
+@media(min-width:1001px) and (max-width:1320px){.lp-nav{gap:15px}}
