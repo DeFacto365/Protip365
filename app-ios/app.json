@@ -3,7 +3,7 @@
     "name": "ProTip365",
     "slug": "protip365",
     "scheme": "protip365",
-    "version": "3.0.2",
+    "version": "3.0.3",
     "primaryColor": "#3F2A22",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -20,7 +20,7 @@
         "NSPrivacyTrackingDomains": [],
         "NSPrivacyCollectedDataTypes": []
       },
-      "buildNumber": "5"
+      "buildNumber": "6"
     },
     "android": {
       "adaptiveIcon": {
