@@ -32,7 +32,7 @@ export type Shift = {
   updatedAt: string;
 };
 export type Settings = {
-  language: "fr" | "en";
+  language: "fr" | "en" | "es";
   currencyCode?: string;
   weekStart: number;
   reminder: boolean;
@@ -71,10 +71,20 @@ export const net = (s: Shift) =>
   (s.other ?? 0) -
   (s.tipOut ?? 0);
 export const wage = (s: Shift) => Math.round(hours(s) * s.rate);
+export const earnings = (s: Shift) => wage(s) + net(s) + (s.otherIncome ?? 0);
 export const hourly = (s: Shift) =>
-  hours(s) > 0 ? Math.round((wage(s) + net(s) + (s.otherIncome ?? 0)) / hours(s)) : null;
+  hours(s) > 0 ? Math.round(earnings(s) / hours(s)) : null;
 export function weekStart(d: string, start: number) {
   return addDays(d, -((localDate(d).getDay() - start + 7) % 7));
+}
+/** Whole weeks needed to contain this month, respecting the chosen week start. */
+export function monthCells(month: string, startDay: number): string[] {
+  const date = localDate(month);
+  const first = iso(new Date(date.getFullYear(), date.getMonth(), 1));
+  const days = new Date(date.getFullYear(), date.getMonth() + 1, 0).getDate();
+  const offset = (localDate(first).getDay() - startDay + 7) % 7;
+  const start = weekStart(first, startDay);
+  return Array.from({length: Math.ceil((offset + days) / 7) * 7}, (_, i) => addDays(start, i));
 }
 export function range(
   kind: "week" | "month" | "year",
@@ -99,13 +109,13 @@ export function inRange(shifts: Shift[], from: string, to: string) {
 export function totals(shifts: Shift[]) {
   const tips = shifts.reduce((v, s) => v + net(s), 0),
     h = shifts.reduce((v, s) => v + hours(s), 0),
-    pay = tips + shifts.reduce((v, s) => v + wage(s) + (s.otherIncome ?? 0), 0);
+    pay = shifts.reduce((v, s) => v + earnings(s), 0);
   return {
     tips,
     h,
     pay,
     rate: h ? Math.round(pay / h) : null,
-    average: shifts.length ? Math.round(tips / shifts.length) : null,
+    average: shifts.length ? Math.round(pay / shifts.length) : null,
   };
 }
 export function salesCheck(shifts: Shift[]) {
@@ -139,7 +149,7 @@ export function validData(value: unknown): value is Data {
     Array.isArray(d.jobs) &&
     Array.isArray(d.shifts) &&
     !!d.settings &&
-    ["fr", "en"].includes(d.settings.language) &&
+    ["fr", "en", "es"].includes(d.settings.language) &&
     Number.isInteger(d.settings.weekStart) &&
     d.settings.weekStart >= 0 &&
     d.settings.weekStart <= 6 &&

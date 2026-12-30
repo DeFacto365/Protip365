@@ -3,7 +3,7 @@
     "name": "ProTip365",
     "slug": "protip365",
     "scheme": "protip365",
-    "version": "3.0.0",
+    "version": "3.0.2",
     "primaryColor": "#3F2A22",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -33,12 +33,13 @@
       "permissions": [
         "android.permission.POST_NOTIFICATIONS"
       ],
-      "versionCode": 14
+      "versionCode": 16
     },
     "web": {
       "favicon": "./assets/favicon.png"
     },
     "plugins": [
+      "./plugins/with-local-notifications.cjs",
       "expo-font",
       [
         "expo-splash-screen",

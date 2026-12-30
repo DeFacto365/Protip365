@@ -30,7 +30,7 @@ export function importLegacy(archive: LegacyArchive, initial: Data): Data {
     return {id: s.id, job: jobId(s.employer_id, s.role_id ?? null), date: s.date, start: time(start), end: time(end), brk: missingActuals ? (end <= start ? end + 1440 : end) - start : unpaid(worked ? s.actual_breaks_json : s.breaks_json), rate: worked ? s.actual_hourly_rate_snapshot ?? s.hourly_rate_snapshot : s.hourly_rate_snapshot, cash: s.direct_tips ?? null, card: null, tipIn: s.tip_share_received ?? null, tipOut: s.tip_out_paid == null && s.pool_contribution == null ? null : (s.tip_out_paid ?? 0) + (s.pool_contribution ?? 0), sales: s.sales ?? null, other: null, otherIncome: s.other_income ?? null, note: s.notes ?? s.not_worked_note ?? '', planned: s.status === 'planned', status: s.status, createdAt: s.created_at, updatedAt: s.updated_at};
   });
   const data: Data = {...initial, onboarded: jobs.length > 0, jobs, shifts: imported, legacyArchive: archive,
-    settings: {...initial.settings, language: values.language === 'fr-CA' ? 'fr' : 'en', currencyCode: values.currencyCode ?? 'CAD', reminder: values.postShiftReminderEnabled === '1', offset: Number(values.postShiftReminderDelayMinutes ?? 120)}};
+    settings: {...initial.settings, language: values.language?.startsWith('es') ? 'es' : values.language === 'fr-CA' ? 'fr' : 'en', currencyCode: values.currencyCode ?? 'CAD', reminder: values.postShiftReminderEnabled === '1', offset: Number(values.postShiftReminderDelayMinutes ?? 120)}};
   if (!validData(data)) throw new Error('Legacy records could not be converted safely');
   return data;
 }

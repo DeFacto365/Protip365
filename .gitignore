@@ -54,3 +54,9 @@ artifacts/
 app/dist-web/
 Docs/google-play/preview/
 Docs/google-play/fonts/
+
+# Generated projects for the separate iOS release source
+/app-ios/ios/
+/app-ios/android/
+/app-ios/dist-android/
+/app-ios/dist-web/

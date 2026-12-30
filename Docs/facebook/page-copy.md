@@ -39,3 +39,7 @@ ES · Turnos y propinas. Sin cuenta. Datos en tu teléfono.
 The current bio editor has a 255-character limit and no language variants. Keep full app descriptions in the existing pinned trilingual introduction. Future posts should contain reviewed French, English and Spanish text in clearly labelled blocks unless this Page later exposes an authored language-variant composer. No automatic Page-language switching was configured.
 
 Meta documented multilingual post composition in 2016 at https://engineering.fb.com/2016/07/01/web/building-a-better-way-to-write-posts-in-multiple-languages/. Its former linked help article https://www.facebook.com/help/181155025579876 now displays generic Create posts and save drafts instructions. Do not use the historical article as evidence that the option is available on this Page today.
+
+## Trilingual cover — October 5, 2026
+
+At the user’s request, `cover-trilingual.png` now replaces the French-only cover. It shows “Tes quarts. Tes pourboires.”, “Your shifts. Your tips.” and “Tus turnos. Tus propinas.” together, with the existing lifestyle photo and website address. Published through Facebook’s cover editor after checking that all three lines are visible in the desktop crop. This supersedes the earlier instruction to keep the French-only banner.

@@ -14,9 +14,11 @@ if (process.argv.includes('--reuse-native')) {
   if (!generated.includes(`applicationId '${config.android.package}'`) || !generated.includes(`versionCode ${config.android.versionCode}`)) throw Error('Native package/version differs from app.json; run without --reuse-native.');
 } else run('npx',['expo','prebuild','--platform','android','--no-install']);
 const gradlePath=path.join(root,'android/app/build.gradle');let gradle=fs.readFileSync(gradlePath,'utf8');
-const sign=`upload {\n            storeFile file(System.getenv('PROTIP_STORE_FILE'))\n            storePassword System.getenv('PROTIP_STORE_PASSWORD')\n            keyAlias System.getenv('PROTIP_KEY_ALIAS')\n            keyPassword System.getenv('PROTIP_KEY_PASSWORD')\n        }`;
+const sign=`upload {\n            storeFile System.getenv('PROTIP_STORE_FILE') ? file(System.getenv('PROTIP_STORE_FILE')) : null\n            storePassword System.getenv('PROTIP_STORE_PASSWORD')\n            keyAlias System.getenv('PROTIP_KEY_ALIAS')\n            keyPassword System.getenv('PROTIP_KEY_PASSWORD')\n        }`;
 if (gradle.includes("System.getenv('PROTIP_STORE_FILE')") && gradle.includes('signingConfig signingConfigs.upload')) {
-  // Expo retains generated native customizations on repeated local builds.
+  // Migrate older generated projects so IDE sync works without upload credentials.
+  gradle = gradle.replace("storeFile file(System.getenv('PROTIP_STORE_FILE'))", "storeFile System.getenv('PROTIP_STORE_FILE') ? file(System.getenv('PROTIP_STORE_FILE')) : null");
+  fs.writeFileSync(gradlePath, gradle);
 } else {
 if (!gradle.includes('signingConfigs {') || !/release\s*\{[\s\S]*?signingConfig signingConfigs\.debug/.test(gradle)) throw Error('Unexpected generated signing configuration.');
 gradle=gradle.replace('signingConfigs {',`signingConfigs {\n        ${sign}`).replace(/(release\s*\{[\s\S]*?signingConfig signingConfigs\.)debug/,'$1upload');fs.writeFileSync(gradlePath,gradle);

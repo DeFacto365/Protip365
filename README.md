@@ -1,9 +1,18 @@
-# ProTip365 Android redesign
+# ProTip365
 
-Active source: `app/`. Previous app, documents, prototypes and builds are preserved in `Archive/2026-10-02-before-new-app/`. Git history is retained.
+ProTip365 tracks shifts, tips and earnings on device. The 3.0.2 release used two different Expo projects. Use the folder for your target platform, including its own lockfile, billing configuration and build scripts.
 
-The redesigned app uses the existing Android application ID (`com.defacto365.protip365`) and EAS project. Landing-page colors, Fraunces / Work Sans typography and the p. mark are shared across the interface.
+| Platform | Project | Release | Application ID |
+| --- | --- | --- | --- |
+| Android | [app](app/) | 3.0.2 (16) | `com.defacto365.protip365` |
+| iOS | [app-ios](app-ios/) | 3.0.2 (5) | `com.protip365.monthly` |
 
-From `app/`, run `npm ci`, then `npm run web` for the browser preview or `npm run android` with a connected Android device. Run `npm run typecheck` and `npm test -- --runInBand` for checks.
+## Development
 
-Read `Docs/ANDROID_IMPLEMENTATION.md` for implementation details, validation and the remaining release gates. Do not publish the local test APK as a store update.
+Use Node.js 22.13 or later. From the relevant project directory, run `npm ci`, `npm run typecheck` and `npm test -- --runInBand`. Run `npm run android` in `app/` or `npm run ios` in `app-ios/` with the appropriate native toolchain. Generated native projects, dependencies and signing credentials stay outside Git. Check both projects when changing shared behavior.
+
+## Release records
+
+[3.0.2 baseline](Docs/releases/3.0.2/STATUS.md) records the verified versions and original checksums. Earlier handoffs and store drafts describe historical states. The previous archive is available in [Git history](https://github.com/DeFacto365/Protip365/tree/59b4f85/Archive).
+
+[Website files](Docs/website-live/) and [store campaign assets](Docs/store-lifestyle/) are included for reference. The website has its own deployment branch.

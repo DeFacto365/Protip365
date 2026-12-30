@@ -5,11 +5,13 @@ import {
   View,
   Pressable,
   TextInput,
+  Keyboard,
   Switch,
   Platform,
 } from "react-native";
 import Svg, { Path, Rect } from "react-native-svg";
 import { brand } from "./brand";
+import { amount } from "./domain";
 export const C = {
   bg: "#FAF8F3",
   surface: "#FFFEFB",
@@ -95,6 +97,10 @@ export function Field({
   onBlur?: () => void;
 }) {
   const [focused, setFocused] = useState(false);
+  const cents = money ? amount(value) : null;
+  const displayValue = money && !focused && cents != null
+    ? (cents / 100).toFixed(2).replace(".", value.includes(",") ? "," : ".")
+    : value;
   return (
     <View style={{ gap: 6 }}>
       <Txt style={s.label}>{label}</Txt>
@@ -107,7 +113,7 @@ export function Field({
         {money && <Txt>$</Txt>}
         <TextInput
           accessibilityLabel={label}
-          value={value}
+          value={displayValue}
           onFocus={() => setFocused(true)}
           onBlur={() => {
             setFocused(false);
@@ -117,6 +123,9 @@ export function Field({
           keyboardType={money ? "decimal-pad" : "default"}
           inputMode={money ? "decimal" : "text"}
           multiline={multiline}
+          returnKeyType={multiline ? "default" : "done"}
+          submitBehavior={multiline ? "newline" : "blurAndSubmit"}
+          onSubmitEditing={multiline ? undefined : Keyboard.dismiss}
           style={[s.input, multiline && { minHeight: 88 }]}
           placeholder={money ? "—" : undefined}
           placeholderTextColor={C.ink3}

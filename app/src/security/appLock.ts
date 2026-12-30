@@ -12,6 +12,7 @@ import {
 
 const KEYS = {
   enabled: 'protip365.lock.enabled',
+  credentials: 'protip365.lock.credentials-v1',
   passcodeHash: 'protip365.lock.passcode-hash',
   salt: 'protip365.lock.salt',
   recoveryHash: 'protip365.lock.recovery-hash',
@@ -58,12 +59,14 @@ async function deleteSecureStoreItemBestEffort(key: string): Promise<void> {
 
 export interface LockConfig {
   enabled: boolean;
+  passcodeEnabled: boolean;
   biometricEnabled: boolean;
 }
 
 export function getLockConfig(): LockConfig {
   return {
-    enabled: SecureStore.getItem(KEYS.enabled) === '1',
+    enabled: SecureStore.getItem(KEYS.enabled) === '1' || SecureStore.getItem(KEYS.biometric) === '1',
+    passcodeEnabled: SecureStore.getItem(KEYS.enabled) === '1',
     biometricEnabled: SecureStore.getItem(KEYS.biometric) === '1',
   };
 }
@@ -73,11 +76,10 @@ export async function enablePasscode(passcode: string): Promise<string> {
   const salt = randomHex(16);
   const recoveryRaw = randomHex(16).toUpperCase();
   const recoveryKey = recoveryRaw.match(/.{1,4}/g)?.join('-') ?? recoveryRaw;
-  SecureStore.setItem(KEYS.salt, salt);
-  SecureStore.setItem(KEYS.passcodeHash, await hash(passcode, salt));
-  SecureStore.setItem(KEYS.recoveryHash, await hash(recoveryRaw, salt));
+  const credentials = {salt, passcodeHash: await hash(passcode, salt), recoveryHash: await hash(recoveryRaw, salt)};
+  // One Keychain write keeps passcode and recovery credentials consistent on failure.
+  SecureStore.setItem(KEYS.credentials, JSON.stringify(credentials));
   SecureStore.setItem(KEYS.enabled, '1');
-  SecureStore.setItem(KEYS.biometric, '0');
   resetLockout();
   return recoveryKey;
 }
@@ -92,8 +94,10 @@ async function verify(secret: string, storedKey: string): Promise<UnlockResult> 
   const lockout = readLockout();
   const remaining = remainingLockSeconds(lockout, now);
   if (remaining > 0) return { ok: false, remainingSeconds: remaining };
-  const salt = SecureStore.getItem(KEYS.salt);
-  const expected = SecureStore.getItem(storedKey);
+  const saved = SecureStore.getItem(KEYS.credentials);
+  const credentials = saved ? JSON.parse(saved) as {salt: string; passcodeHash: string; recoveryHash: string} : null;
+  const salt = credentials?.salt ?? SecureStore.getItem(KEYS.salt);
+  const expected = credentials ? (storedKey === KEYS.passcodeHash ? credentials.passcodeHash : credentials.recoveryHash) : SecureStore.getItem(storedKey);
   if (salt && expected && (await hash(secret, salt)) === expected) {
     resetLockout();
     return { ok: true, remainingSeconds: 0 };
@@ -119,24 +123,43 @@ export async function biometricAvailable(): Promise<boolean> {
   );
 }
 
-export async function authenticateBiometric(promptMessage: string): Promise<boolean> {
-  if (!(await biometricAvailable())) return false;
-  const result = await LocalAuthentication.authenticateAsync({
+let biometricActive = false;
+export function isBiometricAuthenticationActive() {return biometricActive;}
+
+export async function biometricName(platform: string): Promise<string> {
+  if (platform !== "ios") return "Biometrics / Biométrie";
+  const types = await LocalAuthentication.supportedAuthenticationTypesAsync();
+  return types.includes(2) ? "Face ID" : types.includes(1) ? "Touch ID" : "Face ID / Touch ID";
+}
+
+export async function authenticateBiometric(promptMessage: string, deviceFallback = !getLockConfig().passcodeEnabled): Promise<boolean> {
+  if (!deviceFallback && !(await biometricAvailable())) return false;
+  biometricActive = true;
+  try {const result = await LocalAuthentication.authenticateAsync({
     promptMessage,
     cancelLabel: undefined,
-    disableDeviceFallback: true,
+    disableDeviceFallback: !deviceFallback,
+    biometricsSecurityLevel: 'strong',
   });
   return result.success;
+  } finally {biometricActive = false;}
 }
 
 export async function setBiometricEnabled(enabled: boolean, promptMessage: string): Promise<boolean> {
-  if (enabled && !(await authenticateBiometric(promptMessage))) return false;
+  if (enabled && (!(await biometricAvailable()) || !(await authenticateBiometric(promptMessage, false)))) return false;
   SecureStore.setItem(KEYS.biometric, enabled ? '1' : '0');
   return true;
 }
 
+export async function removePasscode(): Promise<void> {
+  SecureStore.setItem(KEYS.enabled, '0');
+  await Promise.all([KEYS.credentials, KEYS.passcodeHash, KEYS.salt, KEYS.recoveryHash, KEYS.attempts, KEYS.lockUntil].map(deleteSecureStoreItemBestEffort));
+}
+
 export async function clearAppLock(): Promise<void> {
-  await Promise.all(Object.values(KEYS).map((key) => deleteSecureStoreItemBestEffort(key)));
+  // Disable first; a failed write must not silently report success.
+  SecureStore.setItem(KEYS.enabled, '0');
+  await Promise.all(Object.values(KEYS).filter(key => key !== KEYS.enabled).map((key) => deleteSecureStoreItemBestEffort(key)));
 }
 
 let unlocked = false;

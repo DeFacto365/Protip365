@@ -1,5 +1,5 @@
 import React, { useState } from "react";
-import { View, Pressable, Platform, ScrollView } from "react-native";
+import { View, Pressable, Platform, ScrollView, Keyboard } from "react-native";
 import DateTimePicker from "@react-native-community/datetimepicker";
 import {
   Job,
@@ -7,6 +7,10 @@ import {
   amount,
   colors,
   hours,
+  earnings,
+  wage,
+  net,
+  hourly,
   iso,
   localDate,
   minutes,
@@ -17,7 +21,7 @@ import {
 import { Button, Card, Chips, Field, Txt, C, s } from "./ui";
 import { CopyKey, roleLabel } from "./copy";
 export type Translate = (key: CopyKey) => string;
-const val = (n: number | null) => (n === null ? "" : String(n / 100));
+const val = (n: number | null) => (n === null ? "" : (n / 100).toFixed(2));
 export function DateField({
   label,
   value,
@@ -38,7 +42,7 @@ export function DateField({
   return (
     <View style={{ gap: 7 }}>
       <Txt style={s.label}>{label}</Txt>
-      <Button label={value} secondary onPress={() => show(true)} />
+      <Button label={value} secondary onPress={() => {Keyboard.dismiss(); show(true);}} />
       {visible && (
         <DateTimePicker
           value={Number.isNaN(d.getTime()) ? new Date() : d}
@@ -191,6 +195,7 @@ export function HoursForm({
   planned?: boolean;
 }) {
   const [error, E] = useState("");
+  const [rate, W] = useState(val(draft.rate));
   const set = (v: Partial<Shift>) => onDraft({ ...draft, ...v });
   return (
     <>
@@ -205,15 +210,17 @@ export function HoursForm({
             accessibilityRole="radio"
             accessibilityState={{ checked: j.id === draft.job }}
             aria-checked={j.id === draft.job}
-            onPress={() =>
+            onPress={() => {
+              if (j.id === draft.job) return;
+              W(val(j.rate));
               set({
                 job: j.id,
                 rate: j.rate,
                 start: j.start,
                 end: j.end,
                 brk: j.brk,
-              })
-            }
+              });
+            }}
           >
             <Card style={{ borderColor: draft.job === j.id ? C.ink : C.line }}>
               <View style={s.row}>
@@ -229,24 +236,12 @@ export function HoursForm({
             </Card>
           </Pressable>
         ))}
+      <Field label={t("rate")} money value={rate} hint={t("shiftRateHint")} onChange={(value) => {
+        W(value);
+        const cents = amount(value);
+        if (cents != null) set({rate: cents});
+      }} />
       <Txt>{t("when")}</Txt>
-      <Chips
-        value={
-          draft.date === iso()
-            ? "today"
-            : draft.date === addDays(iso(), -1)
-              ? "yesterday"
-              : "other"
-        }
-        items={["today", "yesterday", "other"].map((k) => ({
-          value: k,
-          label: t(k as CopyKey),
-        }))}
-        onChange={(v) => {
-          if (v !== "other")
-            set({ date: v === "today" ? iso() : addDays(iso(), -1) });
-        }}
-      />
       <DateField
         label={t("date")}
         value={draft.date}
@@ -255,7 +250,7 @@ export function HoursForm({
       <View style={s.split}>
         <View style={{ flex: 1 }}>
           <DateField
-            label={t("startTime")}
+                label={t("startTime")}
             value={draft.start}
             onChange={(start) => set({ start })}
             time
@@ -263,7 +258,7 @@ export function HoursForm({
         </View>
         <View style={{ flex: 1 }}>
           <DateField
-            label={t("endTime")}
+                label={t("endTime")}
             value={draft.end}
             onChange={(end) => set({ end })}
             time
@@ -294,8 +289,9 @@ export function HoursForm({
       />
       {!!error && <Txt style={s.error}>{error}</Txt>}
       <Button
-        label={planned ? t("save") : t("next")}
+        label={planned ? t("confirmShift") : t("next")}
         onPress={() => {
+          if (amount(rate) == null) { E(t("invalid")); return; }
           if (
             !jobs.some((j) => j.id === draft.job) ||
             !validDate(draft.date) ||
@@ -339,12 +335,7 @@ export function TipsForm({
   const set = (k: (typeof fields)[number], v: string) =>
     V({ ...values, [k]: v });
   const a = (k: (typeof fields)[number]) => amount(values[k]);
-  const total =
-    (a("cash") ?? 0) +
-    (a("card") ?? 0) +
-    (a("tipIn") ?? 0) +
-    (a("other") ?? 0) -
-    (a("tipOut") ?? 0);
+  const preview = {...draft, ...Object.fromEntries(fields.map((k) => [k, a(k) ?? 0]))};
   // Keep entry fields usable when rotation or the keyboard reduces available height.
   const [compact, setCompact] = useState(false);
   const footer = (
@@ -358,13 +349,16 @@ export function TipsForm({
       }}
     >
       <Card tint={C.soft}>
-        <Txt>{t("net")}</Txt>
-        <Txt kind="section">{money(total)}</Txt>
-        <Txt kind="small">{t("netHint")}</Txt>
+        <Txt>{t("earnings")}</Txt>
+        <Txt kind="section">{money(earnings(preview))}</Txt>
+        <Txt kind="small">{t("net")}: {money(net(preview))}</Txt>
+        <Txt kind="small">{t("wages")}: {hours(preview).toLocaleString(undefined, {maximumFractionDigits: 2})} h × {money(preview.rate)}/h = {money(wage(preview))}</Txt>
+        {!!preview.otherIncome && <Txt kind="small">{t("otherIncome")}: {money(preview.otherIncome)}</Txt>}
+        <Txt kind="small">{t("hourly")}: {hourly(preview) === null ? "—" : money(hourly(preview)!)} /h</Txt>
       </Card>
       {!!error && <Txt style={s.error}>{error}</Txt>}
       <Button
-        label={t("save")}
+        label={t("reviewNext")}
         disabled={busy}
         onPress={() => {
           if (fields.some((k) => a(k) === undefined)) {
@@ -388,10 +382,11 @@ export function TipsForm({
   );
   return (
     <View
-      onLayout={(e) => setCompact(e.nativeEvent.layout.height < 450)}
+      onLayout={(e) => setCompact(e.nativeEvent.layout.height < 650)}
       style={{ flex: 1, width: "100%", maxWidth: 600, alignSelf: "center" }}
     >
       <ScrollView
+        keyboardDismissMode="on-drag"
         keyboardShouldPersistTaps="handled"
         contentContainerStyle={s.content}
       >
@@ -414,7 +409,7 @@ export function TipsForm({
               key={n}
               label={"+" + n}
               onPress={() =>
-                set("cash", String(((a("cash") ?? 0) + n * 100) / 100))
+                set("cash", (((a("cash") ?? 0) + n * 100) / 100).toFixed(2))
               }
             />
           ))}

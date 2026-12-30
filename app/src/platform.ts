@@ -14,6 +14,9 @@ import {
   net,
   validData,
   wage,
+  earnings,
+  hourly,
+  recorded,
 } from "./domain";
 import { text } from "./copy";
 export const RQ =
@@ -26,9 +29,10 @@ const escape = (v: unknown) =>
         c
       ]!,
   );
-const money = (v: number, language: "fr" | "en", currency = "CAD") =>
-  new Intl.NumberFormat(language === "fr" ? "fr-CA" : "en-CA", {
+const money = (v: number, language: "fr" | "en" | "es", currency = "CAD") =>
+  new Intl.NumberFormat(language === "fr" ? "fr-CA" : language === "es" ? "es-MX" : "en-CA", {
     style: "currency",
+    minimumFractionDigits: 2, maximumFractionDigits: 2,
     currency,
   }).format(v / 100);
 export async function shareFile(name: string, value: string, type: string) {
@@ -85,6 +89,8 @@ export function csv(data: Data) {
         `Sales ${currency}`,
         `Wages ${currency}`,
         "Other income " + currency,
+        "Total earnings " + currency,
+        "Hourly earnings " + currency,
         "Status",
         "Planned",
         "Note",
@@ -112,8 +118,10 @@ export function csv(data: Data) {
           m(s.other),
           m(net(s)),
           m(s.sales),
-          m(wage(s)),
+          m(recorded(s) ? wage(s) : 0),
           m(s.otherIncome ?? null),
+          m(recorded(s) ? earnings(s) : 0),
+          m(recorded(s) ? hourly(s) : null),
           s.status ?? (s.planned ? "planned" : "worked"),
           s.planned ?? false,
           s.note,
@@ -148,6 +156,7 @@ export async function statement(
   to: string,
   annual = false,
 ) {
+  shifts = shifts.filter(recorded);
   const l = data.settings.language,
     currency = data.settings.currencyCode ?? "CAD",
     t = (k: Parameters<typeof text>[0]) => text(k, l);
@@ -163,7 +172,7 @@ export async function statement(
           )}</td><td>${money(
             ss.reduce((n, s) => n + wage(s), 0),
             l, currency,
-          )}</td></tr>`;
+          )}</td><td>${money(ss.reduce((n, s) => n + (s.otherIncome ?? 0), 0), l, currency)}</td><td>${money(ss.reduce((n, s) => n + earnings(s), 0), l, currency)}</td></tr>`;
         })
         .join("")
     : shifts
@@ -172,7 +181,7 @@ export async function statement(
             `<tr><td>${escape(s.date)}</td><td>${s.sales === null ? "—" : money(s.sales, l, currency)}</td><td>${money((s.cash ?? 0) + (s.card ?? 0), l, currency)}</td><td>${money(s.other ?? 0, l, currency)}</td><td>${money(s.tipIn ?? 0, l, currency)}</td><td>${money(s.tipOut ?? 0, l, currency)}</td></tr>`,
         )
         .join("");
-  const html = `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><style>body{font-family:Arial;color:#3f2a22;padding:32px}h1{font-family:Georgia;font-size:28px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:10px;border-bottom:1px solid #e7e2d8;text-align:left}.total{background:#e0e5d6;padding:20px;margin:24px 0;font-size:24px}p{line-height:1.5}</style></head><body><h1>ProTip365 — ${escape(t(annual ? "tax" : "statement"))}</h1><p>${escape(data.settings.name)}<br>${escape(job)}<br>${escape(from)} → ${escape(to)}</p><table><thead><tr>${(annual ? [t("employer"), t("net"), l === "fr" ? "Salaire" : "Wages"] : [t("date"), t("sales"), "B", "C", "D", "E"]).map((v) => `<th>${escape(v)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table><div class="total">${escape(t(annual ? "net" : "declare"))}: ${money(sum(net), l, currency)}</div><p>${annual ? (l === "fr" ? "Totaux personnels par employeur. Compare avec tes feuillets fiscaux pour éviter de déclarer deux fois les mêmes pourboires." : "Personal totals by employer. Compare with your tax slips to avoid reporting the same tips twice.") : escape(t("statementNote"))}</p><p>${annual ? "https://www.canada.ca/en/revenue-agency/campaigns/track-report-tips-gratuities.html" : RQ}</p></body></html>`;
+  const html = `<!doctype html><html lang="${l}"><head><meta charset="utf-8"><style>body{font-family:Arial;color:#3f2a22;padding:32px}h1{font-family:Georgia;font-size:28px}table{border-collapse:collapse;width:100%;font-size:12px}th,td{padding:10px;border-bottom:1px solid #e7e2d8;text-align:left}.total{background:#e0e5d6;padding:20px;margin:24px 0;font-size:24px}p{line-height:1.5}</style></head><body><h1>ProTip365 — ${escape(t(annual ? "tax" : "statement"))}</h1><p>${escape(data.settings.name)}<br>${escape(job)}<br>${escape(from)} → ${escape(to)}</p>${annual ? "" : `<p>${escape(t("sales"))}</p>`}<table><thead><tr>${(annual ? [t("employer"), t("net"), l === "fr" ? "Salaire" : l === "es" ? "Salario" : "Wages", t("otherIncome"), t("earnings")] : [t("date"), t("salesShort"), "B", "C", "D", "E"]).map((v) => `<th>${escape(v)}</th>`).join("")}</tr></thead><tbody>${rows}</tbody></table><div class="total">${escape(t(annual ? "net" : "declare"))}: ${money(sum(net), l, currency)}</div>${annual ? `<div class="total">${escape(t("earnings"))}: ${money(sum(earnings), l, currency)}</div>` : ""}<p>${annual ? (l === "fr" ? "Totaux personnels par employeur. Compare avec tes feuillets fiscaux pour éviter de déclarer deux fois les mêmes pourboires." : l === "es" ? "Totales personales por empleador. Compáralos con tus comprobantes fiscales para no declarar las mismas propinas dos veces." : "Personal totals by employer. Compare with your tax slips to avoid reporting the same tips twice.") : escape(t("statementNote"))}</p><p>${annual ? "https://www.canada.ca/en/revenue-agency/campaigns/track-report-tips-gratuities.html" : RQ}</p></body></html>`;
   if (Platform.OS === "web") {
     const win = window.open("", "_blank");
     if (!win) throw new Error("Pop-up blocked");

@@ -1,9 +1,11 @@
+import {rememberLanguage} from './language';
 import React, { useCallback, useEffect, useRef, useState } from "react";
 import {
   ActivityIndicator,
   Alert,
   BackHandler,
   KeyboardAvoidingView,
+  Keyboard,
   Linking,
   Platform,
   Pressable,
@@ -26,7 +28,6 @@ import {
   ChartNoAxesColumn,
   User,
   ArrowLeft,
-  Check,
   ChevronLeft,
   ChevronRight,
 } from "lucide-react-native";
@@ -40,10 +41,13 @@ import {
   amount,
   colors,
   hourly,
+  earnings,
+  wage,
   hours,
   inRange,
   iso,
   localDate,
+  monthCells,
   net,
   range,
   salesCheck,
@@ -51,6 +55,8 @@ import {
   validDate,
   weekStart,
 } from "./domain";
+import {KeyboardDismissBar} from "./KeyboardDismissBar";
+import {websiteUrl, WebsitePage} from "./website";
 import { fresh, load, save } from "./storage";
 import { CopyKey, text, roleLabel } from "./copy";
 import {
@@ -77,6 +83,8 @@ import {
   s,
 } from "./ui";
 import { DateField, HoursForm, JobForm, TipsForm } from "./forms";
+import {SuggestionButton} from "./SuggestionButton";
+import {LockSettings} from "./security/LockSettings";
 import {LockGate} from "./security/LockGate";
 import {BillingHost, AccessSheet, useAccess} from './billing/access';
 type Screen =
@@ -135,7 +143,6 @@ function Main() {
     [editingJob, J] = useState<Job | undefined>(),
     [draft, V] = useState<Shift | null>(null),
     [saved, Z] = useState<Shift | null>(null),
-    [previous, P] = useState<Data | null>(null),
     [day, Y] = useState(iso()),
     [month, M] = useState(iso().slice(0, 7) + "-01"),
     [statsRange, R] = useState<"week" | "month" | "year">("week"),
@@ -145,7 +152,7 @@ function Main() {
     [goal, G] = useState(""),
     [notice, N] = useState(""),
     [nameDraft, ND] = useState("");
-  const [planning, setPlanning] = useState(false);
+
   const [confirmation, setConfirmation] = useState<{
     title: string;
     message: string;
@@ -178,7 +185,7 @@ function Main() {
       D(value);
       ND(value.settings.name);
       S(value.onboarded ? "home" : "welcome");
-      G(value.settings.goal === null ? "" : String(value.settings.goal / 100));
+      G(value.settings.goal === null ? "" : (value.settings.goal / 100).toFixed(2));
     } catch (error) {
       console.warn('Local record load failed', error instanceof Error ? error.name : 'UnknownError');
       F(true);
@@ -188,22 +195,24 @@ function Main() {
     void loaded();
   }, [loaded]);
   useEffect(() => {
+    Keyboard.dismiss();
     scroll.current?.scrollTo({ y: 0, animated: false });
   }, [screen]);
+  useEffect(() => { if (data) rememberLanguage(data.settings.language); }, [data?.settings.language]);
   const t = (key: CopyKey) => text(key, data?.settings.language ?? "fr");
   const money = (n: number | null) =>
     n === null
       ? "—"
       : new Intl.NumberFormat(
-          data?.settings.language === "fr" ? "fr-CA" : "en-CA",
-          { style: "currency", currency: data?.settings.currencyCode ?? "CAD" },
+          data?.settings.language === "fr" ? "fr-CA" : data?.settings.language === "es" ? "es-MX" : "en-CA",
+          { style: "currency", currency: data?.settings.currencyCode ?? "CAD", minimumFractionDigits: 2, maximumFractionDigits: 2 },
         ).format(n / 100);
   const fmt = (
     d: string,
     options: Intl.DateTimeFormatOptions = { month: "short", day: "numeric" },
   ) =>
     localDate(d).toLocaleDateString(
-      data?.settings.language === "fr" ? "fr-CA" : "en-CA",
+      data?.settings.language === "fr" ? "fr-CA" : data?.settings.language === "es" ? "es-MX" : "en-CA",
       options,
     );
   const commit = async (next: Data, recovery = false) => {
@@ -243,7 +252,6 @@ function Main() {
       return;
     }
     const now = new Date().toISOString();
-    setPlanning(planned || (!!shift?.planned && shift.date > iso()));
     V(
       source
         ? { ...source, planned: planned || source.planned }
@@ -296,7 +304,9 @@ function Main() {
   }, [screen]);
   const goBack = () =>
     S(
-      screen === "tips"
+      screen === "saved"
+        ? "tips"
+        : screen === "tips"
         ? "hours"
         : data?.onboarded
           ? "home"
@@ -315,19 +325,11 @@ function Main() {
       ))
     )
       return;
-    P(data);
     await commit({
       ...data,
       shifts: data.shifts.filter((s) => s.id !== shift.id),
     }, true);
     S("calendar");
-  };
-  const undo = async () => {
-    if (previous) {
-      await commit(previous, true);
-      P(null);
-      S("home");
-    }
   };
   if (fatal || errorFonts)
     return (
@@ -382,11 +384,13 @@ function Main() {
               {hours(shift).toLocaleString(undefined, {
                 maximumFractionDigits: 2,
               })}{" "}
-              h{shift.status === "missed" || shift.status === "cancelled" ? ` · ${data.settings.language === "fr" ? (shift.status === "missed" ? "Absent" : "Annulé") : shift.status}` : ""}{shift.planned ? " · " + t("planned") : ""}
+              h{shift.status === "missed" || shift.status === "cancelled" ? ` · ${data.settings.language === "fr" ? (shift.status === "missed" ? "Absent" : "Annulé") : data.settings.language === "es" ? (shift.status === "missed" ? "Ausente" : "Cancelado") : shift.status}` : ""}{shift.planned ? " · " + t("planned") : ""}
             </Txt>
           </View>
           <View style={{ alignItems: "flex-end" }}>
-            <Txt>{!recorded(shift) ? "—" : money(net(shift))}</Txt>
+            {recorded(shift) && <Txt kind="small">{t("earnings")}</Txt>}
+            <Txt>{!recorded(shift) ? "—" : money(earnings(shift))}</Txt>
+            {recorded(shift) && <Txt kind="small">{t("net")}: {money(net(shift))}</Txt>}
             {recorded(shift) && <Txt kind="small">{money(hourly(shift))}/h</Txt>}
           </View>
         </View>
@@ -487,9 +491,10 @@ function Main() {
             items={[
               { value: "fr", label: "Français" },
               { value: "en", label: "English" },
+              { value: "es", label: "Español" },
             ]}
             onChange={(v) =>
-              safe(() => updateSettings({ language: v as "fr" | "en" }))
+              safe(() => updateSettings({ language: v as "fr" | "en" | "es" }))
             }
           />
           <Button
@@ -528,7 +533,7 @@ function Main() {
                   G(
                     restored.settings.goal === null
                       ? ""
-                      : String(restored.settings.goal / 100),
+                      : (restored.settings.goal / 100).toFixed(2),
                   );
                   S(restored.onboarded ? "home" : "welcome");
                 }
@@ -598,17 +603,29 @@ function Main() {
               {data.settings.name ? " " + data.settings.name : ""}
             </Txt>
           </View>
+          {access.status === "trial" && (
+            <Card tint={C.paper}>
+              <Txt>{t("accessTrial")} {access.trialDaysRemaining}</Txt>
+              <Txt kind="small">{t("trialNoCharge")}</Txt>
+            </Card>
+          )}
+          {access.status === "expired" && (
+            <Card tint={C.blush}>
+              <Txt>{t("accessExpired")}</Txt>
+              <Button secondary label={t("accessTitle")} onPress={() => showAccess(true)} />
+            </Card>
+          )}
           <Card tint={C.soft} style={{ borderRadius: 26, padding: 24 }}>
             <Leaf />
-            <Txt kind="eyebrow">{t("tipsWeek")}</Txt>
+            <Txt kind="eyebrow">{t("earningsWeek")}</Txt>
             <Txt kind="small">
               {t("week")} · {fmt(wf)}
             </Txt>
             <Txt kind="display" adjustsFontSizeToFit numberOfLines={1}>
-              {money(weekTotals.tips)}
+              {money(weekTotals.pay)}
             </Txt>
             <Txt kind="small">
-              {t("net")} · {weekly.length}{" "}
+              {t("net")}: {money(weekTotals.tips)} · {weekly.length}{" "}
               {t(weekly.length === 1 ? "loggedOne" : "logged")}
             </Txt>
             {data.settings.goal !== null && data.settings.goal > 0 && (
@@ -638,18 +655,12 @@ function Main() {
             <Button label={"+ " + t("add")} onPress={() => begin()} />
           </Card>
           <View style={s.split}>
-            {metric(
-              t("month"),
-              money(totals(monthly).tips),
-              undefined,
-              C.blush,
-            )}
-            {metric(
-              t("hourly"),
-              money(weekTotals.rate),
-              t("hourlyHint"),
-              C.soft,
-            )}
+            {metric(t("today"), money(totals(inRange(data.shifts, today, today)).pay), t("earnings"))}
+            {metric(t("month"), money(totals(monthly).pay), t("earnings"), C.blush)}
+          </View>
+          <View style={s.split}>
+            {metric(t("year"), money(totals(inRange(data.shifts, today.slice(0, 4) + "-01-01", today)).pay), t("earnings"))}
+            {metric(t("average"), money(weekTotals.average), t("week"), C.soft)}
           </View>
           <Txt kind="section">{t("recent")}</Txt>
           {recent.length ? (
@@ -691,11 +702,10 @@ function Main() {
             jobs={data.jobs}
             t={t}
             onDraft={V}
-            planned={planning}
+            planned={draft.date > today}
             onNext={() => {
-              if (planning)
+              if (draft.date > today)
                 safe(async () => {
-                  P(data);
                   await commit({
                     ...data,
                     shifts: [
@@ -703,6 +713,9 @@ function Main() {
                       { ...draft, planned: true, status: "planned", updatedAt: new Date().toISOString() },
                     ],
                   });
+                  Y(draft.date);
+                  M(draft.date.slice(0, 7) + "-01");
+                  V(null);
                   S("calendar");
                 });
               else S("tips");
@@ -727,11 +740,8 @@ function Main() {
           t={t}
           money={money}
           onSave={async (shift) => {
-            P(data);
-            await commit({
-              ...data,
-              shifts: [...data.shifts.filter((s) => s.id !== shift.id), shift],
-            });
+            // Preview only: final confirmation below is the single persistence point.
+            V(shift);
             Z(shift);
             S("saved");
           }}
@@ -751,30 +761,28 @@ function Main() {
             localDate(s.date).getDay() === localDate(saved.date).getDay(),
         ),
         difference = history.length
-          ? net(saved) -
-            Math.round(history.reduce((n, s) => n + net(s), 0) / history.length)
+          ? earnings(saved) -
+            Math.round(history.reduce((n, s) => n + earnings(s), 0) / history.length)
           : 0;
       content = (
         <>
           <View style={{ alignItems: "center", gap: 18, padding: 24 }}>
-            <View
-              style={{ backgroundColor: C.soft, borderRadius: 40, padding: 20 }}
-            >
-              <Check size={40} color={C.green} />
-            </View>
-            <Txt kind="title">{t("saved")}</Txt>
+            <Txt kind="title">{t("reviewShift")}</Txt>
             <Txt kind="small">
               {jobOf(saved)?.name} · {fmt(saved.date)}
             </Txt>
           </View>
           <Card tint={C.soft}>
-            <Txt>{t("net")}</Txt>
+            <Txt>{t("earnings")}</Txt>
             <Txt kind="display" adjustsFontSizeToFit numberOfLines={1}>
-              {money(net(saved))}
+              {money(earnings(saved))}
             </Txt>
+            <Txt>{t("wages")}: {hours(saved).toLocaleString(undefined, {maximumFractionDigits: 2})} h × {money(saved.rate)}/h = {money(wage(saved))}</Txt>
+            {!!saved.otherIncome && <Txt>{t("otherIncome")}: {money(saved.otherIncome)}</Txt>}
+            <Txt>{t("net")}: {money(net(saved))}</Txt>
           </Card>
           <View style={s.split}>
-            {metric(t("hourly"), money(hourly(saved)), t("hourlyHint"))}
+            {metric(t("hourly"), money(hourly(saved)) + "/h", t("hourlyHint"))}
             {metric(t("hours"), hours(saved).toLocaleString(undefined, {maximumFractionDigits: 2}) + " h")}
           </View>
           {difference > 0 && (
@@ -783,18 +791,22 @@ function Main() {
             </Txt>
           )}
           {check([saved])}
-          <Button label={t("done")} onPress={() => S("home")} />
-          <Button
-            secondary
-            label={t("undo")}
-            disabled={!previous || busy}
-            onPress={() => safe(undo)}
-          />
-          <Button
-            secondary
-            label={t("edit")}
-            onPress={() => begin(saved.date, saved)}
-          />
+          <Button label={t("confirmShift")} disabled={busy} onPress={() => safe(async () => {
+            const latest = reference.current;
+            if (!latest) throw new Error("data_unavailable");
+            await commit({
+              ...latest,
+              shifts: [...latest.shifts.filter((shift) => shift.id !== saved.id), {...saved, updatedAt: new Date().toISOString()}],
+            });
+            V(null);
+            Z(null);
+            S("home");
+          })} />
+          <Button secondary label={t("cancelShift")} disabled={busy} onPress={() => {
+            V(null);
+            Z(null);
+            S("home");
+          }} />
         </>
       );
       break;
@@ -802,7 +814,7 @@ function Main() {
     case "calendar": {
       const md = localDate(month),
         start = weekStart(month, data.settings.weekStart),
-        cells = Array.from({ length: 42 }, (_, i) => addDays(start, i)),
+        cells = monthCells(month, data.settings.weekStart),
         selected = data.shifts.filter((s) => s.date === day),
         monthEnd = iso(new Date(md.getFullYear(), md.getMonth() + 1, 0));
       content = (
@@ -833,7 +845,7 @@ function Main() {
             </Pressable>
           </View>
           <Txt kind="section">
-            {money(totals(inRange(data.shifts, month, monthEnd)).tips)}
+            {t("earnings")}: {money(totals(inRange(data.shifts, month, monthEnd)).pay)}
           </Txt>
           <View style={s.wrap}>
             {data.jobs.map((j) => (
@@ -864,7 +876,7 @@ function Main() {
                     data.shifts.filter((s) => s.date === d).map((s) => s.job),
                   ),
                 ],
-                n = ss.reduce((v, s) => v + net(s), 0);
+                n = ss.reduce((v, s) => v + earnings(s), 0);
               return (
                 <Pressable
                   accessibilityRole="button"
@@ -895,7 +907,10 @@ function Main() {
                   </Txt>
                   {ss.length > 0 && (
                     <Txt
-                      style={{ fontSize: 10, color: d === day ? C.bg : C.ink }}
+                      numberOfLines={1}
+                      adjustsFontSizeToFit
+                      minimumFontScale={0.6}
+                      style={{ fontSize: 10, width: "100%", textAlign: "center", paddingHorizontal: 2, color: d === day ? C.bg : C.ink }}
                     >
                       {money(n).replace(/[,.]00/g, "")}
                     </Txt>
@@ -927,11 +942,6 @@ function Main() {
             <Txt kind="small">{t("noShift")}</Txt>
           )}
           <Button label={t("addDay")} onPress={() => begin(day)} />
-          <Button
-            secondary
-            label={t("plan")}
-            onPress={() => begin(day < today ? today : day, undefined, true)}
-          />
         </>
       );
       break;
@@ -941,15 +951,15 @@ function Main() {
         ss = inRange(data.shifts, from, to),
         total = totals(ss),
         days = Array.from({ length: 7 }, (_, i) => addDays(wf, i)),
-        bars = days.map((d) => totals(inRange(data.shifts, d, d)).tips),
+        bars = days.map((d) => totals(inRange(data.shifts, d, d)).pay),
         max = Math.max(1, ...bars);
       const averages = Array.from({ length: 7 }, (_, n) => {
-        const rows = data.shifts.filter(
-          (s) => recorded(s) && localDate(s.date).getDay() === n,
+        const rows = ss.filter(
+          (s) => localDate(s.date).getDay() === n,
         );
         return {
           n,
-          avg: rows.length ? totals(rows).tips / rows.length : 0,
+          avg: rows.length ? totals(rows).pay / rows.length : 0,
           count: rows.length,
         };
       })
@@ -967,20 +977,20 @@ function Main() {
             }))}
           />
           <Card tint={C.soft}>
-            <Txt>{t("net")}</Txt>
+            <Txt>{t("earnings")}</Txt>
             <Txt kind="display" numberOfLines={1} adjustsFontSizeToFit>
-              {money(total.tips)}
+              {money(total.pay)}
             </Txt>
             <Txt kind="small">
               {ss.length} {t(ss.length === 1 ? "loggedOne" : "logged")} ·{" "}
               {total.h.toFixed(1)} h
             </Txt>
             <Txt kind="small">
-              {t("hourlyHint")}: {money(total.pay)}
+              {t("net")}: {money(total.tips)}
             </Txt>
           </Card>
           <View style={s.split}>
-            {metric(t("hourly"), money(total.rate))}
+            {metric(t("hourly"), money(total.rate) + "/h", t("hourlyHint"))}
             {metric(t("average"), money(total.average))}
           </View>
           {statsRange === "week" && (
@@ -1012,12 +1022,12 @@ function Main() {
           )}
           <Txt kind="section">{t("byJob")}</Txt>
           {data.jobs.map((j) => {
-            const tips = totals(ss.filter((s) => s.job === j.id)).tips;
+            const pay = totals(ss.filter((s) => s.job === j.id)).pay;
             return (
               <View key={j.id} style={{ gap: 6 }}>
                 <View style={s.row}>
                   <Txt style={{ flex: 1 }}>{j.name}</Txt>
-                  <Txt>{money(tips)}</Txt>
+                  <Txt>{money(pay)}</Txt>
                 </View>
                 <View
                   style={{
@@ -1030,7 +1040,7 @@ function Main() {
                     style={{
                       height: 7,
                       borderRadius: 4,
-                      width: `${Math.max(0, Math.min(100, total.tips ? (100 * tips) / total.tips : 0))}%`,
+                      width: `${Math.max(0, Math.min(100, total.pay ? (100 * pay) / total.pay : 0))}%`,
                       backgroundColor: j.color,
                     }}
                   />
@@ -1157,12 +1167,11 @@ function Main() {
                   ))
                 ) {
                   await backup(data);
-                  P(data);
                   await commit(restored, true);
                   G(
                     restored.settings.goal === null
                       ? ""
-                      : String(restored.settings.goal / 100),
+                      : (restored.settings.goal / 100).toFixed(2),
                   );
                   S("home");
                 }
@@ -1170,6 +1179,8 @@ function Main() {
             }
           />
           <Txt kind="section">{t("settings")}</Txt>
+          <LockSettings language={data.settings.language} />
+          <SuggestionButton language={data.settings.language} />
           <Button
             secondary
             disabled={busy}
@@ -1179,7 +1190,6 @@ function Main() {
               const empty = fresh();
               empty.settings.language = data.settings.language;
               await commit(empty, true);
-              P(data);
               ND(""); G(""); N("");
               S("welcome");
             })}
@@ -1196,9 +1206,10 @@ function Main() {
             items={[
               { value: "fr", label: "Français" },
               { value: "en", label: "English" },
+              { value: "es", label: "Español" },
             ]}
             onChange={(v) =>
-              safe(() => updateSettings({ language: v as "fr" | "en" }))
+              safe(() => updateSettings({ language: v as "fr" | "en" | "es" }))
             }
           />
           <Txt>{t("weekStart")}</Txt>
@@ -1245,8 +1256,7 @@ function Main() {
               label={t(k)}
               onPress={() =>
                 void Linking.openURL(
-                  "https://www.protip365.com/" +
-                    ["privacy", "terms", "support"][i],
+                  websiteUrl((["privacy", "terms", "support"] as WebsitePage[])[i], data.settings.language),
                 )
               }
             />
@@ -1281,11 +1291,13 @@ function Main() {
             </Txt>
             <Txt kind="small">B + C + D − E</Txt>
           </Card>
-          <ScrollView horizontal>
+          <Txt kind="small">{t("sales")}</Txt>
+          <Txt kind="small">{t("statementScroll")}</Txt>
+          <ScrollView horizontal showsHorizontalScrollIndicator>
             <View>
-              <View style={[s.row, { minWidth: 500 }]}>
-                {[t("date"), t("sales"), "B", "C", "D", "E"].map((v, i) => (
-                  <Txt key={i} style={{ width: 75, fontSize: 13 }}>
+              <View style={[s.row, { alignItems: "flex-start" }]}>
+                {[t("date"), t("salesShort"), "B", "C", "D", "E"].map((v, i) => (
+                  <Txt key={i} style={{ width: 120, flexShrink: 0, fontSize: 13 }}>
                     {v}
                   </Txt>
                 ))}
@@ -1300,7 +1312,7 @@ function Main() {
                     money(entry.tipIn ?? 0),
                     money(entry.tipOut ?? 0),
                   ].map((v, i) => (
-                    <Txt key={i} style={{ width: 75, fontSize: 12 }}>
+                    <Txt key={i} style={{ width: 120, flexShrink: 0, fontSize: 12 }}>
                       {v}
                     </Txt>
                   ))}
@@ -1337,7 +1349,7 @@ function Main() {
   const main = ["home", "calendar", "stats", "me"].includes(screen);
   return (
     <SafeAreaView style={s.screen}>
-      <AccessSheet visible={accessVisible} onClose={() => showAccess(false)} t={t} onMessage={N}/>
+      <AccessSheet language={data.settings.language} visible={accessVisible} onClose={() => showAccess(false)} t={t} onMessage={N}/>
       <Modal
         visible={!!confirmation}
         transparent
@@ -1370,6 +1382,7 @@ function Main() {
       </Modal>
       <StatusBar style="dark" />
       <KeyboardAvoidingView
+        key={main ? "tabs" : "flow"}
         style={{ flex: 1 }}
         behavior={Platform.OS === "ios" ? "padding" : Platform.OS === "android" ? "height" : undefined}
       >
@@ -1392,20 +1405,13 @@ function Main() {
         ) : (
           <ScrollView
             ref={scroll}
+            keyboardDismissMode="on-drag"
             keyboardShouldPersistTaps="handled"
             contentContainerStyle={[
               s.content,
               { maxWidth: 600, width: "100%", alignSelf: "center" },
             ]}
           >
-            {previous && screen !== "saved" && (
-              <Button
-                secondary
-                disabled={busy}
-                label={t("undo")}
-                onPress={() => safe(undo)}
-              />
-            )}
             {content}
             {!!notice && (
               <Card tint={C.blush}>
@@ -1420,6 +1426,7 @@ function Main() {
             )}
           </ScrollView>
         )}
+        <KeyboardDismissBar label={t("done")} />
       </KeyboardAvoidingView>
       {main && (
         <View style={s.nav}>
@@ -1437,7 +1444,7 @@ function Main() {
               accessibilityRole="button"
               accessibilityLabel={t(tab === "plus" ? "add" : tab)}
               accessibilityState={{ selected: tab === screen }}
-              onPress={() => (tab === "plus" ? begin() : S(tab))}
+              onPress={() => (tab === "plus" ? begin(screen === "calendar" ? day : iso()) : S(tab))}
               style={s.navItem}
             >
               {tab === "plus" ? (

@@ -1,0 +1,32 @@
+import React from 'react';
+jest.mock('../KeyboardDismissBar', () => ({KeyboardDismissBar: () => null}));
+let mockConfig = {enabled:false,passcodeEnabled:false,biometricEnabled:false};
+jest.mock('react-native', () => ({Keyboard:{dismiss:jest.fn()}, KeyboardAvoidingView:'KeyboardAvoidingView', Platform:{OS:'ios'}, AppState:{currentState:'active'}, Modal:'Modal', ScrollView:'ScrollView', Text:'Text', TextInput:'TextInput', View:'View'}));
+jest.mock('../ui', () => ({Button:'Button', Txt:'Txt', C:{}}));
+jest.mock('./appLock', () => ({getLockConfig: () => mockConfig, biometricName: async () => 'Face ID', biometricAvailable: async () => true, authenticateBiometric: jest.fn(async () => true), setBiometricEnabled: jest.fn(async (enabled:boolean) => {mockConfig={...mockConfig,enabled:enabled||mockConfig.passcodeEnabled,biometricEnabled:enabled}; return true;}), enablePasscode:jest.fn(), removePasscode:jest.fn(), verifyPasscode:jest.fn(), verifyRecoveryKey:jest.fn()}));
+import {LockSettings} from './LockSettings';
+import {setBiometricEnabled,authenticateBiometric} from './appLock';
+const {act,create} = require('react-test-renderer');
+(globalThis as any).IS_REACT_ACT_ENVIRONMENT=true;
+let tree:any;
+beforeEach(() => {mockConfig={enabled:false,passcodeEnabled:false,biometricEnabled:false};jest.clearAllMocks();});
+afterEach(async () => {await act(async () => tree.unmount());});
+it('shows Face ID before passcode setup and enables it with no app code', async () => {
+ await act(async () => {tree=create(React.createElement(LockSettings,{language:'en'}));});
+ expect(tree.root.findByProps({label:'Enable Face ID'}).props.disabled).toBe(false);
+ expect(tree.root.findByProps({label:'Set up passcode'})).toBeTruthy();
+ await act(async () => tree.root.findByProps({label:'Enable Face ID'}).props.onPress());
+ expect(tree.root.findAllByType('TextInput')).toHaveLength(0);
+ await act(async () => tree.root.findByProps({label:'Continue'}).props.onPress());
+ expect(setBiometricEnabled).toHaveBeenCalledWith(true,'Unlock ProTip365');
+ expect(mockConfig).toEqual({enabled:true,passcodeEnabled:false,biometricEnabled:true});
+});
+it('cannot disable Face ID-only lock after cancelled authentication', async () => {
+ mockConfig={enabled:true,passcodeEnabled:false,biometricEnabled:true};
+ jest.mocked(authenticateBiometric).mockResolvedValueOnce(false);
+ await act(async () => {tree=create(React.createElement(LockSettings,{language:'en'}));});
+ await act(async () => tree.root.findByProps({label:'Turn off Face ID'}).props.onPress());
+ await act(async () => tree.root.findByProps({label:'Continue'}).props.onPress());
+ expect(setBiometricEnabled).not.toHaveBeenCalled();
+ expect(mockConfig.enabled).toBe(true);
+});

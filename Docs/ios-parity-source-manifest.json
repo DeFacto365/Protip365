@@ -1,0 +1,224 @@
+[
+  {
+    "file": "src/App.tsx",
+    "android_sha256": "d191de38a503abdd3b7c580277c14250ce269e287264710f0c6702ba8a064c86",
+    "ios_sha256": "840dcaf686c11bd87b092e10fcfc285eb5fb5e2496939362cf0d21887e39626f",
+    "identical": false
+  },
+  {
+    "file": "src/accountDeletion.test.ts",
+    "android_sha256": "ec98f54b4c999bd1efb1eea21870d66f15437f48923b89ba8f80b4d88d5c8002",
+    "ios_sha256": "ec98f54b4c999bd1efb1eea21870d66f15437f48923b89ba8f80b4d88d5c8002",
+    "identical": true
+  },
+  {
+    "file": "src/billing/IapBootstrap.tsx",
+    "android_sha256": "73754ce7d8da7d90412a36be6580e554ef846e7907be0a109169593ad8f4ac88",
+    "ios_sha256": "73754ce7d8da7d90412a36be6580e554ef846e7907be0a109169593ad8f4ac88",
+    "identical": true
+  },
+  {
+    "file": "src/billing/__tests__/access.test.ts",
+    "android_sha256": "4dff3fcd2ddd1b72797b693ee7f1642cc5a90b3c776f1fe09a9e1d4fde16b5e3",
+    "ios_sha256": "4dff3fcd2ddd1b72797b693ee7f1642cc5a90b3c776f1fe09a9e1d4fde16b5e3",
+    "identical": true
+  },
+  {
+    "file": "src/billing/__tests__/entitlements.test.ts",
+    "android_sha256": "0b03b5e71411b7170cf6e2561d653cf6554443bb80f78c13e9265319a443308f",
+    "ios_sha256": "0b03b5e71411b7170cf6e2561d653cf6554443bb80f78c13e9265319a443308f",
+    "identical": true
+  },
+  {
+    "file": "src/billing/__tests__/storeEntitlements.test.ts",
+    "android_sha256": "db0963d72d4dcdd1dac574d58fb4c6366f1e6d11c8c2cbbf7b3b8b6ae6479a5c",
+    "ios_sha256": "db0963d72d4dcdd1dac574d58fb4c6366f1e6d11c8c2cbbf7b3b8b6ae6479a5c",
+    "identical": true
+  },
+  {
+    "file": "src/billing/access.tsx",
+    "android_sha256": "73868b39098455104e504ffadc7e8cc7a253250a5dbe13ef26b27f99f42581fc",
+    "ios_sha256": "73868b39098455104e504ffadc7e8cc7a253250a5dbe13ef26b27f99f42581fc",
+    "identical": true
+  },
+  {
+    "file": "src/billing/access.web.tsx",
+    "android_sha256": "c4c576499385bd7b54c154846347745380155ea1d46a1fa7b568110f4fafc8d5",
+    "ios_sha256": "c4c576499385bd7b54c154846347745380155ea1d46a1fa7b568110f4fafc8d5",
+    "identical": true
+  },
+  {
+    "file": "src/billing/entitlementStorage.ts",
+    "android_sha256": "b0f9dfc29eaa28fa088fc57410c24859a66824517efd07cc3e7c4c59c373987f",
+    "ios_sha256": "b0f9dfc29eaa28fa088fc57410c24859a66824517efd07cc3e7c4c59c373987f",
+    "identical": true
+  },
+  {
+    "file": "src/billing/entitlementStore.ts",
+    "android_sha256": "609779e832e2b4ed21902cd145d4472b1c05a96c48ea42278517a44f04414692",
+    "ios_sha256": "609779e832e2b4ed21902cd145d4472b1c05a96c48ea42278517a44f04414692",
+    "identical": true
+  },
+  {
+    "file": "src/billing/entitlements.ts",
+    "android_sha256": "f990625567a9ba055a8b85a98d8cc2dfbbf7e9a734885d0b2fa856be05543d1a",
+    "ios_sha256": "f990625567a9ba055a8b85a98d8cc2dfbbf7e9a734885d0b2fa856be05543d1a",
+    "identical": true
+  },
+  {
+    "file": "src/billing/iap.ts",
+    "android_sha256": "68595c1c59c4797adf2913ab39eefd19b14892cfd03efb411032e3e1642560fd",
+    "ios_sha256": "68595c1c59c4797adf2913ab39eefd19b14892cfd03efb411032e3e1642560fd",
+    "identical": true
+  },
+  {
+    "file": "src/billing/purchaseStore.ts",
+    "android_sha256": "d4b5025ad5c8eb59ef14474a889f71c716c90a45028efef0ab2fdc6a164be0b1",
+    "ios_sha256": "d4b5025ad5c8eb59ef14474a889f71c716c90a45028efef0ab2fdc6a164be0b1",
+    "identical": true
+  },
+  {
+    "file": "src/billing/serialTaskQueue.ts",
+    "android_sha256": "212a21df14339abb60679065a0dd5b6b73966a2acb8452addfa72366597987ce",
+    "ios_sha256": "212a21df14339abb60679065a0dd5b6b73966a2acb8452addfa72366597987ce",
+    "identical": true
+  },
+  {
+    "file": "src/billing/storeEntitlements.ts",
+    "android_sha256": "1fb81849a72e46f512ea5ee6d3e352948076d82914eaf440300a0bf47ac20d33",
+    "ios_sha256": "1fb81849a72e46f512ea5ee6d3e352948076d82914eaf440300a0bf47ac20d33",
+    "identical": true
+  },
+  {
+    "file": "src/brand.ts",
+    "android_sha256": "470a51d5b92aaf5a7076eb606a59e5325930d13df49525df37a42151d07d827d",
+    "ios_sha256": "470a51d5b92aaf5a7076eb606a59e5325930d13df49525df37a42151d07d827d",
+    "identical": true
+  },
+  {
+    "file": "src/copy.ts",
+    "android_sha256": "99c582c5159eaa56c4a97e4d83da391f19c1a60bdb4cc6312fdbb0519d60f446",
+    "ios_sha256": "99c582c5159eaa56c4a97e4d83da391f19c1a60bdb4cc6312fdbb0519d60f446",
+    "identical": true
+  },
+  {
+    "file": "src/domain.test.ts",
+    "android_sha256": "f2c30aabfadc1919e068eb7e37a215448fb532879682c75bb855076044f156b2",
+    "ios_sha256": "f2c30aabfadc1919e068eb7e37a215448fb532879682c75bb855076044f156b2",
+    "identical": true
+  },
+  {
+    "file": "src/domain.ts",
+    "android_sha256": "9b3097dce1792141e50048a622598b8b4b56be4ce32d01f316856cd44d83ed1a",
+    "ios_sha256": "9b3097dce1792141e50048a622598b8b4b56be4ce32d01f316856cd44d83ed1a",
+    "identical": true
+  },
+  {
+    "file": "src/forms.tsx",
+    "android_sha256": "47fd8f0a970b3f211f3859d150bb091089f05bd839c9eb05666c878a862f2ecd",
+    "ios_sha256": "1f71ae9b337b40ade8020151a486996133be70617e74a93493ced774607c0294",
+    "identical": false
+  },
+  {
+    "file": "src/legacy.test.ts",
+    "android_sha256": "1f716141924f180af4b3b7b9a7b679e7935a02d419c05df0ca62868858bee964",
+    "ios_sha256": "1f716141924f180af4b3b7b9a7b679e7935a02d419c05df0ca62868858bee964",
+    "identical": true
+  },
+  {
+    "file": "src/legacy.ts",
+    "android_sha256": "7985cb305991f6910342af5f7c273e9767a3da93c1a785fc2afe5248060c9e9d",
+    "ios_sha256": "7985cb305991f6910342af5f7c273e9767a3da93c1a785fc2afe5248060c9e9d",
+    "identical": true
+  },
+  {
+    "file": "src/platform.ts",
+    "android_sha256": "69b33cdaced2a8cccdcfde60b21664b003ebcf0a9f18a02862b88f32ea927480",
+    "ios_sha256": "69b33cdaced2a8cccdcfde60b21664b003ebcf0a9f18a02862b88f32ea927480",
+    "identical": true
+  },
+  {
+    "file": "src/security/LockGate.tsx",
+    "android_sha256": "dba42a23ba1b1592d1088285ab8a9440b126599aa0352e65306b71afae001a89",
+    "ios_sha256": "dba42a23ba1b1592d1088285ab8a9440b126599aa0352e65306b71afae001a89",
+    "identical": true
+  },
+  {
+    "file": "src/security/LockGate.web.tsx",
+    "android_sha256": "2d20e72a6d8601db762de0a5c2986d4f42f2395903b6aadd2f246ff81563c565",
+    "ios_sha256": "2d20e72a6d8601db762de0a5c2986d4f42f2395903b6aadd2f246ff81563c565",
+    "identical": true
+  },
+  {
+    "file": "src/security/appLock.ts",
+    "android_sha256": "381faddfbbf2fca05a462ae7b28782e204928f4ea662d4983f7d335ceea3fd1a",
+    "ios_sha256": "381faddfbbf2fca05a462ae7b28782e204928f4ea662d4983f7d335ceea3fd1a",
+    "identical": true
+  },
+  {
+    "file": "src/security/security.ts",
+    "android_sha256": "900c88356b228b23577a95943c500ea01c03700e3864b9e0da3edeb9422339b1",
+    "ios_sha256": "900c88356b228b23577a95943c500ea01c03700e3864b9e0da3edeb9422339b1",
+    "identical": true
+  },
+  {
+    "file": "src/storage.test.ts",
+    "android_sha256": "c39a3d34c81c2e8a118c5627ef277db7797a6c692f25c4b69f10e70d3c0f118a",
+    "ios_sha256": "c39a3d34c81c2e8a118c5627ef277db7797a6c692f25c4b69f10e70d3c0f118a",
+    "identical": true
+  },
+  {
+    "file": "src/storage.ts",
+    "android_sha256": "edf60b53994d6c0e55f946854b16e7629c1a14d497dc55b4816d4273b5efb182",
+    "ios_sha256": "edf60b53994d6c0e55f946854b16e7629c1a14d497dc55b4816d4273b5efb182",
+    "identical": true
+  },
+  {
+    "file": "src/storage.web.ts",
+    "android_sha256": "55ae239fd044c500d2602500ea0e5491570c4b1b00c7a7da92bb3d0ce7b5bc75",
+    "ios_sha256": "55ae239fd044c500d2602500ea0e5491570c4b1b00c7a7da92bb3d0ce7b5bc75",
+    "identical": true
+  },
+  {
+    "file": "src/ui.tsx",
+    "android_sha256": "74ffad99ec20c1c6e0789242a420d8863df91b8a56ce8753ef69ea8565197fdf",
+    "ios_sha256": "74ffad99ec20c1c6e0789242a420d8863df91b8a56ce8753ef69ea8565197fdf",
+    "identical": true
+  },
+  {
+    "file": "assets/android-icon-foreground.png",
+    "android_sha256": "1fb10c040e47b6b29cb8b26b4f23780565cbf3d6ad14c6b4a7c1519c8fce948e",
+    "ios_sha256": "1fb10c040e47b6b29cb8b26b4f23780565cbf3d6ad14c6b4a7c1519c8fce948e",
+    "identical": true
+  },
+  {
+    "file": "assets/android-icon-monochrome.png",
+    "android_sha256": "eea42f6981308f365d0a9faea4106719ab9ff60c588c7ab9597cd2873f9963d9",
+    "ios_sha256": "eea42f6981308f365d0a9faea4106719ab9ff60c588c7ab9597cd2873f9963d9",
+    "identical": true
+  },
+  {
+    "file": "assets/favicon.png",
+    "android_sha256": "0ac505959489c186047d210a671e784e035b070a0057495631ee01c6468dbd10",
+    "ios_sha256": "0ac505959489c186047d210a671e784e035b070a0057495631ee01c6468dbd10",
+    "identical": true
+  },
+  {
+    "file": "assets/icon.png",
+    "android_sha256": "beeac10e0ed18dd48575d48a3e92d011a189edc10b50b11dea8d49129c485119",
+    "ios_sha256": "beeac10e0ed18dd48575d48a3e92d011a189edc10b50b11dea8d49129c485119",
+    "identical": true
+  },
+  {
+    "file": "assets/logo.svg",
+    "android_sha256": "5e1150e6c4b80458ff4b7587953e8578bb8bb5b6b19205524d5dfb7911e13b14",
+    "ios_sha256": "5e1150e6c4b80458ff4b7587953e8578bb8bb5b6b19205524d5dfb7911e13b14",
+    "identical": true
+  },
+  {
+    "file": "assets/splash-logo.png",
+    "android_sha256": "b512339d4b86b06c52694dc98d03ae8cff2804bdb0fa810040e26fd8e5a16136",
+    "ios_sha256": "b512339d4b86b06c52694dc98d03ae8cff2804bdb0fa810040e26fd8e5a16136",
+    "identical": true
+  }
+]

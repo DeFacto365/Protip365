@@ -1,4 +1,5 @@
 import React, {useEffect} from 'react';
+import {websiteUrl} from '../website';
 import {AppState, Linking, Modal, ScrollView, View} from 'react-native';
 import {IapBootstrap} from './IapBootstrap';
 import {useEntitlementStore} from './entitlementStore';
@@ -18,8 +19,8 @@ export function BillingHost() {
   }, []);
   return <IapBootstrap />;
 }
-export function AccessSheet({visible, onClose, t, onMessage}: {
-  visible: boolean; onClose: () => void; t: (k: CopyKey) => string; onMessage: (message: string) => void;
+export function AccessSheet({visible, onClose, t, onMessage, language}: {
+  language: "fr" | "en" | "es"; visible: boolean; onClose: () => void; t: (k: CopyKey) => string; onMessage: (message: string) => void;
 }) {
   const access = useAccess(), catalog = usePurchaseStore();
   const [busy, setBusy] = React.useState(false);
@@ -50,6 +51,8 @@ export function AccessSheet({visible, onClose, t, onMessage}: {
       {!!message && <View accessibilityLiveRegion="polite"><Txt>{message}</Txt></View>}
       <Txt>{t(access.status === 'expired' ? 'accessExpired' : access.status === 'trial' ? 'accessTrial' : 'accessPaid')}
         {access.status === 'trial' ? ` ${access.trialDaysRemaining}` : ''}</Txt>
+      <Txt>{t('accessFeatures')}</Txt>
+      <Txt kind="small">{t('trialNoCharge')}</Txt>
       <Txt kind="small">{t('accessDataSafe')}</Txt>
       {access.status !== 'lifetime' && <Card>
         <Txt kind="section">{t('lifetime')}</Txt>
@@ -68,8 +71,8 @@ export function AccessSheet({visible, onClose, t, onMessage}: {
         onPress={() => void action(access.restorePurchases)}/>
       <Button secondary label={t('manageSubscription')} onPress={() => void Linking.openURL('https://play.google.com/store/account/subscriptions?package=com.defacto365.protip365&sku=monthly')}/>
       <View style={{gap: 12}}>
-        <Button secondary label={t('privacyLink')} onPress={() => void Linking.openURL('https://www.protip365.com/privacy')}/>
-        <Button secondary label={t('terms')} onPress={() => void Linking.openURL('https://www.protip365.com/terms')}/>
+        <Button secondary label={t('privacyLink')} onPress={() => void Linking.openURL(websiteUrl('privacy', language))}/>
+        <Button secondary label={t('terms')} onPress={() => void Linking.openURL(websiteUrl('terms', language))}/>
       </View>
       <Button label={t('done')} onPress={onClose}/>
     </ScrollView>

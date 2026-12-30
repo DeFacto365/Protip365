@@ -1,0 +1,49 @@
+{
+  "status": "US and Canada targets saved in App Store Connect; monthly schedule verified 2026-10-03",
+  "androidSubmissionCommit": "ebc062a",
+  "appleBundleIdentifier": "com.protip365.monthly",
+  "trial": {
+    "days": 7,
+    "automaticConversion": false,
+    "additionalAppleIntroductoryOffer": "Removed with explicit user approval; verified empty Introductory Offers page 2026-10-03"
+  },
+  "products": [
+    {
+      "sourceProductId": "monthly",
+      "appleProductIdStatus": "verified",
+      "type": "auto-renewable subscription",
+      "period": "P1M",
+      "targets": {
+        "CAN": {
+          "currency": "CAD",
+          "price": "4.19"
+        },
+        "USA": {
+          "currency": "USD",
+          "price": "2.99"
+        }
+      },
+      "appleProductId": "com.protip365.premium.monthly",
+      "effectiveDate": "2026-10-05",
+      "existingSubscribers": "Canada preserved CAD 3.99; US decreases to USD 2.99"
+    },
+    {
+      "sourceProductId": "lifetime_unlock",
+      "appleProductIdStatus": "verified",
+      "type": "non-consumable",
+      "targets": {
+        "CAN": {
+          "currency": "CAD",
+          "price": "19.99"
+        },
+        "USA": {
+          "currency": "USD",
+          "price": "19.99"
+        }
+      },
+      "appleProductId": "lifetime_unlock"
+    }
+  ],
+  "otherTerritories": "Compare store exports per storefront; do not infer parity from automatic exchange-rate pricing.",
+  "runtimePriceSource": "StoreKit displayPrice; no hardcoded fallback price"
+}

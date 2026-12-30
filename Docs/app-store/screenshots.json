@@ -1,0 +1,142 @@
+{
+  "status": "capture manifest, not upload-ready screenshot set",
+  "targetIPhonePortrait": [
+    1320,
+    2868
+  ],
+  "iPadRequired": true,
+  "story": [
+    {
+      "language": "en-US",
+      "order": 1,
+      "screen": "home",
+      "headline": "Your shifts.\nYour tips.",
+      "caption": "Watch your week add up.",
+      "androidSubmittedAsset": "Docs/google-play/en-US/en-US-01-home.jpg",
+      "androidSha256": "60532a1af5931baad3e5a891e7432812f0f0be0cd8f167bacbe1442361119280",
+      "iosAsset": null,
+      "status": "Native iOS capture and Apple-size poster required; do not upload Android/web source capture"
+    },
+    {
+      "language": "en-US",
+      "order": 2,
+      "screen": "tips",
+      "headline": "Log your tips.\nSee your total.",
+      "caption": "Cash, card and tips shared with coworkers.",
+      "androidSubmittedAsset": "Docs/google-play/en-US/en-US-02-tips.jpg",
+      "androidSha256": "09e44c4b614fe02a51f8a6f1fdcb591e16c523caa2d42ddca13385817656872a",
+      "iosAsset": null,
+      "status": "Native iOS capture and Apple-size poster required; do not upload Android/web source capture"
+    },
+    {
+      "language": "en-US",
+      "order": 3,
+      "screen": "calendar",
+      "headline": "Your schedule,\nat a glance.",
+      "caption": "Plan your shifts, including overnight work.",
+      "androidSubmittedAsset": "Docs/google-play/en-US/en-US-03-calendar.jpg",
+      "androidSha256": "8ad652fe0bbad7a6b72ea56c9b45f1d7e6e6f0348a8ef56defff58c3536ff6b1",
+      "iosAsset": null,
+      "status": "Native iOS capture and Apple-size poster required; do not upload Android/web source capture"
+    },
+    {
+      "language": "en-US",
+      "order": 4,
+      "screen": "stats",
+      "headline": "Know what\nyou earn.",
+      "caption": "Week, month, year. For every job.",
+      "androidSubmittedAsset": "Docs/google-play/en-US/en-US-04-stats.jpg",
+      "androidSha256": "037dc1fe9552321aaaed689a3857c9a85b36fe7fad239da9a11ea4efe6a9cf41",
+      "iosAsset": null,
+      "status": "Native iOS capture and Apple-size poster required; do not upload Android/web source capture"
+    },
+    {
+      "language": "en-US",
+      "order": 5,
+      "screen": "jobs",
+      "headline": "Every job.\nOne app.",
+      "caption": "Your hourly rates and colours, your way.",
+      "androidSubmittedAsset": "Docs/google-play/en-US/en-US-05-jobs.jpg",
+      "androidSha256": "df082d16413909d25b711b49c8059a84e9c882875a705c84f85e42add8e3f906",
+      "iosAsset": null,
+      "status": "Native iOS capture and Apple-size poster required; do not upload Android/web source capture"
+    },
+    {
+      "language": "en-US",
+      "order": 6,
+      "screen": "exports",
+      "headline": "Paperwork,\nmade simple.",
+      "caption": "PDF statements, year summaries and CSV export.",
+      "androidSubmittedAsset": "Docs/google-play/en-US/en-US-06-exports.jpg",
+      "androidSha256": "742f0dcb8f3a63a00daecc9e576b179d18d9961604531bc200d8213ec8acd1ca",
+      "iosAsset": null,
+      "status": "Native iOS capture and Apple-size poster required; do not upload Android/web source capture"
+    },
+    {
+      "language": "fr-CA",
+      "order": 1,
+      "screen": "home",
+      "headline": "Tes quarts.\nTes pourboires.",
+      "caption": "Vois ta semaine s’additionner.",
+      "androidSubmittedAsset": "Docs/google-play/fr-CA/fr-CA-01-home.jpg",
+      "androidSha256": "593c92095090f382dcfa492e63fdfdca411bc47ff0d2a10e7bf579519953700a",
+      "iosAsset": null,
+      "status": "Native iOS capture and Apple-size poster required; do not upload Android/web source capture"
+    },
+    {
+      "language": "fr-CA",
+      "order": 2,
+      "screen": "tips",
+      "headline": "Ajoute tes pourboires.\nVois ton total.",
+      "caption": "Espèces, carte et partage entre collègues.",
+      "androidSubmittedAsset": "Docs/google-play/fr-CA/fr-CA-02-tips.jpg",
+      "androidSha256": "e8344ce0ebc50377cbd52516b5d830b447256b5cadeee26bda8ee0dc4abc1478",
+      "iosAsset": null,
+      "status": "Native iOS capture and Apple-size poster required; do not upload Android/web source capture"
+    },
+    {
+      "language": "fr-CA",
+      "order": 3,
+      "screen": "calendar",
+      "headline": "Ton horaire,\nen un coup d’œil.",
+      "caption": "Planifie tes quarts, même après minuit.",
+      "androidSubmittedAsset": "Docs/google-play/fr-CA/fr-CA-03-calendar.jpg",
+      "androidSha256": "4775fa0dd005c9919ff593d443775de4567cfe407cbfca55c1c500e3c222bc1a",
+      "iosAsset": null,
+      "status": "Native iOS capture and Apple-size poster required; do not upload Android/web source capture"
+    },
+    {
+      "language": "fr-CA",
+      "order": 4,
+      "screen": "stats",
+      "headline": "Comprends ce\nque tu gagnes.",
+      "caption": "Semaine, mois, année. À chaque emploi.",
+      "androidSubmittedAsset": "Docs/google-play/fr-CA/fr-CA-04-stats.jpg",
+      "androidSha256": "85c27d7340362d335abeff46cb12fc1ad45492174fe98607efbe42fba01236bd",
+      "iosAsset": null,
+      "status": "Native iOS capture and Apple-size poster required; do not upload Android/web source capture"
+    },
+    {
+      "language": "fr-CA",
+      "order": 5,
+      "screen": "jobs",
+      "headline": "Tous tes emplois.\nUne seule appli.",
+      "caption": "Tes taux horaires et tes couleurs, à ta façon.",
+      "androidSubmittedAsset": "Docs/google-play/fr-CA/fr-CA-05-jobs.jpg",
+      "androidSha256": "f781061c0a749012000f0bb8ce261122cfaf628e137dfa9659941c766ef189c1",
+      "iosAsset": null,
+      "status": "Native iOS capture and Apple-size poster required; do not upload Android/web source capture"
+    },
+    {
+      "language": "fr-CA",
+      "order": 6,
+      "screen": "exports",
+      "headline": "Tes documents,\nsans casse-tête.",
+      "caption": "Relevé PDF, résumé annuel et export CSV.",
+      "androidSubmittedAsset": "Docs/google-play/fr-CA/fr-CA-06-exports.jpg",
+      "androidSha256": "2ec6c122b3b8627ecbf0cfb3ff91f4fa5f1275145ad528c976357bf63c347c0b",
+      "iosAsset": null,
+      "status": "Native iOS capture and Apple-size poster required; do not upload Android/web source capture"
+    }
+  ]
+}

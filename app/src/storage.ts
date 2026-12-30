@@ -16,7 +16,7 @@ export const fresh = (): Data => ({
   jobs: [],
   shifts: [],
   settings: {
-    language: getLocales()[0]?.languageCode === "en" ? "en" : "fr",
+    language: getLocales()[0]?.languageCode === "es" ? "es" : getLocales()[0]?.languageCode === "en" ? "en" : "fr",
     weekStart: 1,
     reminder: true,
     offset: 15,

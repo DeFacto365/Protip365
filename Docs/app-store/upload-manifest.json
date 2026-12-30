@@ -1,0 +1,83 @@
+{
+  "version": "3.0.0",
+  "appId": "6751759695",
+  "bundleId": "com.protip365.monthly",
+  "status": "Local assets only; blocked by expired Apple Developer membership; no App Store Connect changes saved",
+  "screenshots": [
+    {
+      "locale": "en-US",
+      "device": "iphone",
+      "file": "Docs/app-store/iphone/en-US/01-home.png",
+      "dimensions": [
+        1320,
+        2868
+      ],
+      "sha256": "7fbdbfb470dce0ef59b788f0636aa4b98a60fa6384aea5f6a1b896c91983d1dc"
+    },
+    {
+      "locale": "en-US",
+      "device": "iphone",
+      "file": "Docs/app-store/iphone/en-US/02-stats.png",
+      "dimensions": [
+        1320,
+        2868
+      ],
+      "sha256": "486b5f15d352604602f5d02ce2e3fb3a5359e3587f8456b0b58e83d05ac38102"
+    },
+    {
+      "locale": "en-US",
+      "device": "iphone",
+      "file": "Docs/app-store/iphone/en-US/03-welcome.png",
+      "dimensions": [
+        1320,
+        2868
+      ],
+      "sha256": "dbaba8f8318f6efcb251a525ac19455d35d2fa336c497bc4b88f2655fa45b1c4"
+    },
+    {
+      "locale": "fr-CA",
+      "device": "iphone",
+      "file": "Docs/app-store/iphone/fr-CA/01-home.png",
+      "dimensions": [
+        1320,
+        2868
+      ],
+      "sha256": "a4b39fe02d8c168b0a409bb31d26a968a3f7797e9fd378ea389f0a490407d1c3"
+    },
+    {
+      "locale": "fr-CA",
+      "device": "iphone",
+      "file": "Docs/app-store/iphone/fr-CA/02-stats.png",
+      "dimensions": [
+        1320,
+        2868
+      ],
+      "sha256": "e86b9397db3ae69c28948696323e673be402e3051263f5e9ace4f4fb9e793ecc"
+    },
+    {
+      "locale": "fr-CA",
+      "device": "iphone",
+      "file": "Docs/app-store/iphone/fr-CA/03-calendar.png",
+      "dimensions": [
+        1320,
+        2868
+      ],
+      "sha256": "888506ae4424683ad9c769011855f46002ed7a6239382625da2a9868306be6b2"
+    },
+    {
+      "locale": "en-US",
+      "device": "ipad",
+      "file": "Docs/app-store/ipad/en-US/01-job.png",
+      "dimensions": [
+        2064,
+        2752
+      ],
+      "sha256": "7570cafb967f95ee01e28bf18aaab91f03cef2987f5eb88a987288d32185e2df"
+    }
+  ],
+  "icon": "Docs/app-store/icon-1024.png",
+  "iconDelivery": "Embedded in signed iOS build; not a separate listing upload",
+  "sourceWorktree": "/Users/jacquesbolduc/.codex/worktrees/ios-android-parity/Protip365",
+  "simulatorBuild": "/tmp/protip-ios-android3-build/Build/Products/Release-iphonesimulator/ProTip365.app",
+  "excluded": "capture-drafts contains transitional or incorrectly framed captures; do not upload"
+}

@@ -1,0 +1,21 @@
+import React from 'react';
+const mockListeners: Record<string, () => void> = {};
+const mockDismiss = jest.fn();
+const mockRemove = jest.fn();
+jest.mock('react-native', () => ({Platform:{OS:'ios'},Keyboard:{isVisible:()=>false,dismiss:()=>mockDismiss(),addListener:(name:string,callback:()=>void)=>{mockListeners[name]=callback;return {remove:mockRemove};}},View:'View',Pressable:'Pressable',Text:'Text'}));
+import {KeyboardDismissBar} from './KeyboardDismissBar';
+const {act,create}=require('react-test-renderer');
+(globalThis as any).IS_REACT_ACT_ENVIRONMENT=true;
+it('keeps a localized dismissal action available while the keyboard is visible and cleans up', async () => {
+ let tree:any;
+ await act(async()=>{tree=create(React.createElement(KeyboardDismissBar,{label:'Terminé'}));});
+ expect(tree.toJSON()).toBeNull();
+ await act(async()=>mockListeners.keyboardWillShow());
+ const button=tree.root.findByProps({accessibilityLabel:'Terminé'});
+ await act(async()=>button.props.onPress());
+ expect(mockDismiss).toHaveBeenCalledTimes(1);
+ await act(async()=>mockListeners.keyboardWillHide());
+ expect(tree.toJSON()).toBeNull();
+ await act(async()=>tree.unmount());
+ expect(mockRemove).toHaveBeenCalledTimes(2);
+});

@@ -6,7 +6,9 @@ import {
   net,
   wage,
   hourly,
+  earnings,
   range,
+  monthCells,
   inRange,
   salesCheck,
   validData,
@@ -121,4 +123,69 @@ test("backup schema rejects broken relationships and malformed financial data", 
   expect(validData({ ...d, settings: { ...d.settings, weekStart: 7 } })).toBe(
     false,
   );
+});
+
+// Regression: total earnings and hourly earnings must use the same wage basis.
+test("six-hour shift includes six times the wage plus tips on every summary", () => {
+  const s = shift({start: "12:00", end: "18:00", brk: 0, rate: 1500, cash: 2000, card: 4000});
+  expect(hours(s)).toBe(6);
+  expect(wage(s)).toBe(9000);
+  expect(net(s)).toBe(6000);
+  expect(earnings(s)).toBe(15000);
+  expect(hourly(s)).toBe(2500);
+  expect(totals([s])).toMatchObject({h: 6, tips: 6000, pay: 15000, rate: 2500, average:15000});
+});
+test("unpaid breaks, overnight work, tip sharing and other income reconcile", () => {
+  const s = shift({start: "20:00", end: "02:30", brk: 30, rate: 1500, cash: 2000, card: 4000, tipIn: 1500, tipOut: 1000, other: 500, otherIncome: 1200});
+  expect(hours(s)).toBe(6);
+  expect(net(s)).toBe(7000);
+  expect(earnings(s)).toBe(17200);
+  expect(hourly(s)).toBe(2867);
+  expect(totals([s]).pay).toBe(earnings(s));
+});
+test("period hourly earnings are weighted by paid hours, with per-shift wage rounding", () => {
+  const a = shift({start: "12:00", end: "18:00", brk: 0, rate: 1500, card: 6000});
+  const b = shift({id: "b", start: "12:00", end: "14:00", brk: 0, rate: 2000, card: 8000});
+  expect(totals([a,b])).toMatchObject({h: 8, pay: 27000, rate: 3375, average:13500});
+  const fractional = shift({start: "12:00", end: "12:01", brk: 0, rate: 1330, card: 0});
+  expect(wage(fractional)).toBe(22);
+  expect(totals([fractional,fractional]).pay).toBe(44);
+});
+
+test("reported screenshot: 18.75/hour for 3 paid hours plus 20 tips", () => {
+  const s = shift({start: "17:00", end: "20:30", brk: 30, rate: 1875, cash: 2000, card: null});
+  expect(hours(s)).toBe(3);
+  expect(wage(s)).toBe(5625);
+  expect(earnings(s)).toBe(7625);
+  expect(hourly(s)).toBe(2542);
+  const six = {...s, end: "23:30"};
+  expect(hours(six)).toBe(6);
+  expect(earnings(six)).toBe(13250);
+  expect(hourly(six)).toBe(2208);
+});
+
+test("calendar renders only weeks needed by the month", () => {
+  expect(monthCells('2026-10-01', 1)).toHaveLength(35);
+  expect(monthCells('2026-02-01', 0)).toHaveLength(28);
+  expect(monthCells('2026-08-01', 0)).toHaveLength(42);
+  expect(monthCells('2028-02-01', 1)).toContain('2028-02-29');
+  for (let start = 0; start < 7; start++) {
+    const cells = monthCells('2026-12-01', start);
+    expect(cells).toContain('2026-12-01'); expect(cells).toContain('2026-12-31');
+    expect(new Date(cells[0] + 'T12:00:00').getDay()).toBe(start);
+    expect(cells.length % 7).toBe(0);
+  }
+});
+
+
+test("calendar coverage across leap years and every week start", () => {
+  for (const year of [2024,2026,2028,2100]) for (let month=1;month<=12;month++) for(let start=0;start<7;start++) {
+    const first=`${year}-${String(month).padStart(2,'0')}-01`;
+    const cells=monthCells(first,start);
+    const count=new Date(year,month,0).getDate();
+    expect(new Set(cells).size).toBe(cells.length);
+    expect([28,35,42]).toContain(cells.length);
+    expect(cells.filter(d=>d.startsWith(first.slice(0,7)))).toHaveLength(count);
+    expect(new Date(cells[0]+'T12:00:00').getDay()).toBe(start);
+  }
 });
