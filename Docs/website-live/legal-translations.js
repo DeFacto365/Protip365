@@ -21,7 +21,7 @@ window.LEGAL_TRANSLATIONS = {
         ],
         [
           "Vos données, votre responsabilité",
-          "Vos données étant conservées uniquement sur votre appareil, vous devez assurer la sécurité de celui-ci et effectuer des sauvegardes; l’application fournit des outils d’export. Nous ne pouvons pas récupérer les données perdues à la suite de la perte ou de l’endommagement d’un appareil, d’une suppression ou de l’absence de sauvegarde."
+          "Vos données étant conservées uniquement sur votre appareil, et dans votre propre iCloud ou Google Drive si vous faites une sauvegarde infonuagique, vous devez en assurer la sécurité et effectuer des sauvegardes; l’application fournit des outils d’export. Nous ne pouvons pas récupérer les données perdues à la suite de la perte ou de l’endommagement d’un appareil, d’une suppression ou de l’absence de sauvegarde."
         ],
         [
           "Utilisation acceptable",
@@ -58,7 +58,11 @@ window.LEGAL_TRANSLATIONS = {
         ],
         [
           "Où résident vos données",
-          "Tous les renseignements que vous saisissez dans ProTip365, notamment les noms d’employeurs, les horaires de quarts, les heures travaillées, les pourboires, les pourboires partagés, les ventes, les paiements, les objectifs et les notes, sont conservés dans une base de données locale chiffrée sur votre appareil. ProTip365 ne transmet pas ces données à ProTip365, à Supabase, à un service de synchronisation infonuagique, à un fournisseur d’analytique ou à un fournisseur publicitaire."
+          "Tous les renseignements que vous saisissez dans ProTip365, notamment les noms d’employeurs, les horaires de quarts, les heures travaillées, les pourboires, les pourboires partagés, les ventes, les paiements, les objectifs et les notes, sont conservés dans une base de données locale chiffrée sur votre appareil. La seule exception est une sauvegarde infonuagique que vous lancez vous-même, décrite à la section suivante. Autrement, ProTip365 ne transmet pas ces données à ProTip365, à Supabase, à un service de synchronisation infonuagique, à un fournisseur d’analytique ou à un fournisseur publicitaire."
+        ],
+        [
+          "Sauvegarde infonuagique",
+          "Vos données restent sur votre appareil, sauf si vous touchez « Sauvegarder mes données ». L'application enregistre alors une copie dans votre propre iCloud (iPhone) ou dans un dossier ProTip365 privé de votre propre Google Drive (Android). Cela se produit seulement quand vous touchez le bouton, ou juste avant une restauration, pour garder une copie de vos données actuelles. La copie contient vos employeurs, quarts, pourboires, ventes, salaires, notes et réglages. DeFacto365 ne la reçoit pas et ne peut pas l'ouvrir. Apple ou Google la conserve selon ses propres conditions. Le fichier n'est pas protégé par un mot de passe distinct. Sur Android, ProTip365 demande à Google l'accès à son propre dossier seulement et l'utilise uniquement pour enregistrer, afficher et restaurer vos sauvegardes. L'utilisation par ProTip365 des renseignements reçus des API Google respecte la Google API Services User Data Policy, y compris les exigences d'utilisation limitée. Effacer vos données dans l'application ne supprime pas les sauvegardes infonuagiques. Vous pouvez les supprimer dans les réglages de stockage iCloud, ou dans Google Drive sous Paramètres, Gérer les applications."
         ],
         [
           "Ce que nous recueillons",
@@ -66,11 +70,11 @@ window.LEGAL_TRANSLATIONS = {
         ],
         [
           "Exporter vos données",
-          "La version Android 3.0 permet d’exporter des fichiers CSV, des résumés PDF et des sauvegardes JSON lisibles depuis Moi. Choisissez leur destination dans l’interface de partage du système. Ces fichiers contiennent vos données et ne sont pas chiffrés par mot de passe; conservez-les et partagez-les avec soin. Les versions antérieures utilisent leurs réglages d’export."
+          "L’application permet d’exporter des fichiers CSV, des résumés PDF et des sauvegardes JSON lisibles depuis Moi. Choisissez leur destination dans l’interface de partage du système. Ces fichiers contiennent vos données et ne sont pas chiffrés par mot de passe; conservez-les et partagez-les avec soin. Les versions antérieures utilisent leurs réglages d’export."
         ],
         [
           "Supprimer vos données",
-          "La version Android 3.0 permet d’effacer les données de cette version depuis Moi après confirmation, avec une option Annuler temporaire. Cette action n’annule pas les achats, ne recommence pas l’essai et ne supprime pas la base conservée d’une version antérieure. La désinstallation supprime le stockage local de l’application. Exportez d’abord les données à conserver. Aucun compte infonuagique ni copie serveur n’est à supprimer."
+          "La version Android 3.0 permet d’effacer les données de cette version depuis Moi après confirmation, avec une option Annuler temporaire. Cette action n’annule pas les achats, ne recommence pas l’essai et ne supprime pas la base conservée d’une version antérieure. La désinstallation supprime le stockage local de l’application. Exportez d’abord les données à conserver. Aucun compte ProTip365 ni copie sur nos serveurs n’est à supprimer. Les sauvegardes infonuagiques se suppriment séparément, comme décrit à la section « Sauvegarde infonuagique »."
         ],
         [
           "Achats",
@@ -103,11 +107,11 @@ window.LEGAL_TRANSLATIONS = {
       "sections": [
         [
           "Où sont mes données ?",
-          "Vos employeurs, quarts, pourboires, salaires, objectifs et réglages sont conservés uniquement dans la base chiffrée de ProTip365 sur votre appareil. Il n’y a ni compte ni synchronisation infonuagique. La réinstallation de l’application ou la perte de l’appareil peut entraîner la perte des données qui n’ont pas été exportées ou sauvegardées."
+          "Vos employeurs, quarts, pourboires, salaires, objectifs et réglages sont conservés dans la base chiffrée de ProTip365 sur votre appareil. Si vous touchez « Sauvegarder mes données », une copie va aussi dans votre propre iCloud (iPhone) ou Google Drive (Android). Il n’y a ni compte ProTip365 ni synchronisation automatique. La réinstallation de l’application ou la perte de l’appareil peut entraîner la perte des données qui n’ont pas été exportées ou sauvegardées."
         ],
         [
           "Comment créer ou restaurer une sauvegarde ?",
-          "Dans Android 3.0, ouvrez Moi pour enregistrer une sauvegarde JSON. Pour restaurer, sélectionnez une sauvegarde JSON valide et confirmez; l’application propose d’abord de sauvegarder les données actuelles. La restauration et les exports restent disponibles après la fin de l’accès. Les fichiers JSON sont lisibles et non chiffrés par mot de passe. Les versions antérieures utilisent Réglages → Sauvegarde chiffrée et restauration et des fichiers .pt365 protégés par mot de passe; le sélecteur JSON de la version 3.0 ne restaure pas actuellement ce format."
+          "À partir de la version 3.1, ouvrez Moi et touchez Sauvegarder mes données. La sauvegarde va dans votre propre iCloud (iPhone) ou Google Drive (Android). Pour restaurer, touchez Restaurer une sauvegarde, choisissez une date et confirmez. L’application enregistre d’abord une copie de vos données actuelles, puis les remplace. Vous pouvez aussi enregistrer un fichier JSON vous-même et le restaurer avec Restaurer depuis un fichier. La restauration et les exports restent disponibles après la fin de l’accès. Les fichiers JSON sont lisibles et non chiffrés par mot de passe. Les versions antérieures utilisent Réglages → Sauvegarde chiffrée et restauration et des fichiers .pt365 protégés par mot de passe; les versions 3.0 et suivantes ne restaurent pas actuellement ce format."
         ],
         [
           "Comment fonctionnent les achats ?",
@@ -150,7 +154,7 @@ window.LEGAL_TRANSLATIONS = {
         ],
         [
           "Tus datos, tu responsabilidad",
-          "Como los registros se guardan únicamente en tu dispositivo, eres responsable de mantenerlo seguro y realizar copias de seguridad; la aplicación proporciona herramientas de exportación. No podemos recuperar datos perdidos por pérdida o daño del dispositivo, eliminación o falta de copia de seguridad."
+          "Como los registros se guardan únicamente en tu dispositivo, y en tu propio iCloud o Google Drive si haces una copia en la nube, eres responsable de mantenerlos seguros y realizar copias de seguridad; la aplicación proporciona herramientas de exportación. No podemos recuperar datos perdidos por pérdida o daño del dispositivo, eliminación o falta de copia de seguridad."
         ],
         [
           "Uso aceptable",
@@ -187,7 +191,11 @@ window.LEGAL_TRANSLATIONS = {
         ],
         [
           "Dónde están tus datos",
-          "Toda la información que introduces en ProTip365, incluidos nombres de empleadores, horarios de turnos, horas trabajadas, propinas, propinas compartidas, ventas, detalles de pagos, objetivos y notas, se guarda en una base de datos local cifrada en tu dispositivo. ProTip365 no sube estos registros a ProTip365, Supabase, servicios de sincronización en la nube, proveedores de análisis ni proveedores de publicidad."
+          "Toda la información que introduces en ProTip365, incluidos nombres de empleadores, horarios de turnos, horas trabajadas, propinas, propinas compartidas, ventas, detalles de pagos, objetivos y notas, se guarda en una base de datos local cifrada en tu dispositivo. La única excepción es una copia en la nube que inicias tú, descrita en la sección siguiente. Por lo demás, ProTip365 no sube estos registros a ProTip365, Supabase, servicios de sincronización en la nube, proveedores de análisis ni proveedores de publicidad."
+        ],
+        [
+          "Copia en la nube",
+          "Tus registros permanecen en tu dispositivo, salvo que toques «Crear copia de seguridad». Entonces la aplicación guarda una copia en tu propio iCloud (iPhone) o en una carpeta privada de ProTip365 en tu propio Google Drive (Android). Solo ocurre cuando tocas el botón, o justo antes de restaurar, para conservar una copia de tus registros actuales. La copia contiene tus empleadores, turnos, propinas, ventas, salarios, notas y ajustes. DeFacto365 no la recibe ni puede abrirla. Apple o Google la conserva según sus propias condiciones. El archivo no está protegido con una contraseña aparte. En Android, ProTip365 solo pide a Google acceso a su propia carpeta y la usa únicamente para guardar, mostrar y restaurar tus copias. El uso que ProTip365 hace de la información recibida de las API de Google cumple la Google API Services User Data Policy, incluidos los requisitos de uso limitado. Borrar los registros en la aplicación no elimina las copias en la nube. Puedes eliminarlas en los ajustes de almacenamiento de iCloud o en Google Drive, en Configuración, Gestionar aplicaciones."
         ],
         [
           "Qué recopilamos",
@@ -195,11 +203,11 @@ window.LEGAL_TRANSLATIONS = {
         ],
         [
           "Exportar tus datos",
-          "Android 3.0 permite exportar CSV, resúmenes PDF y copias JSON legibles desde Yo. Elige el destino mediante la interfaz del sistema. Estos archivos contienen tus registros y no están cifrados con contraseña; guárdalos y compártelos con cuidado. Las versiones anteriores usan sus controles de exportación en Ajustes."
+          "La aplicación permite exportar CSV, resúmenes PDF y copias JSON legibles desde Yo. Elige el destino mediante la interfaz del sistema. Estos archivos contienen tus registros y no están cifrados con contraseña; guárdalos y compártelos con cuidado. Las versiones anteriores usan sus controles de exportación en Ajustes."
         ],
         [
           "Eliminar tus datos",
-          "Android 3.0 permite borrar los registros de esta versión desde Yo tras confirmar, con una opción temporal para deshacer. Esto no cancela compras, reinicia la prueba ni elimina la base conservada de una versión anterior. Desinstalar la app elimina su almacenamiento local. Exporta antes los registros que necesites. No hay cuenta en la nube ni copia en un servidor que borrar."
+          "Android 3.0 permite borrar los registros de esta versión desde Yo tras confirmar, con una opción temporal para deshacer. Esto no cancela compras, reinicia la prueba ni elimina la base conservada de una versión anterior. Desinstalar la app elimina su almacenamiento local. Exporta antes los registros que necesites. No hay cuenta de ProTip365 ni copia en nuestros servidores que borrar. Las copias en la nube se eliminan por separado, como se describe en «Copia en la nube»."
         ],
         [
           "Compras",
@@ -232,11 +240,11 @@ window.LEGAL_TRANSLATIONS = {
       "sections": [
         [
           "¿Dónde están mis registros?",
-          "Tus empleadores, turnos, propinas, salarios, objetivos y ajustes se guardan únicamente en la base de datos cifrada de ProTip365 en tu dispositivo. No hay cuenta ni sincronización en la nube. Reinstalar la aplicación o perder el dispositivo puede provocar la pérdida de registros que no hayas exportado o respaldado."
+          "Tus empleadores, turnos, propinas, salarios, objetivos y ajustes se guardan en la base de datos cifrada de ProTip365 en tu dispositivo. Si tocas «Crear copia de seguridad», una copia va también a tu propio iCloud (iPhone) o Google Drive (Android). No hay cuenta de ProTip365 ni sincronización automática. Reinstalar la aplicación o perder el dispositivo puede provocar la pérdida de registros que no hayas exportado o respaldado."
         ],
         [
           "¿Cómo crear o restaurar una copia?",
-          "En Android 3.0, abre Yo para guardar una copia JSON. Para restaurarla, selecciona una copia JSON válida y confirma; primero se ofrece guardar los registros actuales. La restauración y las exportaciones siguen disponibles cuando termina el acceso. Los archivos JSON son legibles y no están cifrados con contraseña. Las versiones anteriores usan Ajustes → Copia cifrada y restauración y archivos .pt365 protegidos con contraseña; el selector JSON de la versión 3.0 no restaura actualmente ese formato."
+          "Desde la versión 3.1, abre Yo y toca Crear copia de seguridad. La copia va a tu propio iCloud (iPhone) o Google Drive (Android). Para restaurar, toca Restaurar una copia de seguridad, elige una fecha y confirma. La aplicación guarda primero una copia de los registros actuales y luego los reemplaza. También puedes guardar un archivo JSON a mano y restaurarlo con Restaurar desde un archivo. La restauración y las exportaciones siguen disponibles cuando termina el acceso. Los archivos JSON son legibles y no están cifrados con contraseña. Las versiones anteriores usan Ajustes → Copia cifrada y restauración y archivos .pt365 protegidos con contraseña; la versión 3.0 y las posteriores no restauran actualmente ese formato."
         ],
         [
           "¿Cómo funcionan las compras?",

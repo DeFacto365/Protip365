@@ -87,7 +87,7 @@
     panel.querySelector('[data-consent="granted"]').textContent = L.accept;
     const privacy = panel.querySelector('a');
     privacy.textContent = L.privacy;
-    privacy.href = '/privacy/?lang=' + lang() + '#section-11';
+    privacy.href = '/privacy/?lang=' + lang() + '#section-12';
     settings.textContent = L.settings;
   }
   translate();

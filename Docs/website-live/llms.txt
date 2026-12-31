@@ -12,7 +12,7 @@
 - Prices vary by country. The App Store or Google Play shows the local price.
 - After the trial, existing records can still be viewed and exported. Adding or editing shifts needs monthly or lifetime access.
 - Account: none. No sign-up, no email, no connection to an employer.
-- Privacy: records are stored on the phone and are not uploaded to ProTip365.
+- Privacy: records are stored on the phone and are not uploaded to ProTip365. One tap can save a backup to the user's own iCloud or Google Drive.
 - Exports: PDF tip statement, year summary, CSV file, backup file
 - Other features: more than one job, planned shifts in a calendar, weekly tip goal, end-of-shift reminder, passcode and biometric lock
 - What it does not do: it does not run payroll, calculate taxes or file documents, and records do not sync between devices
