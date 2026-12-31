@@ -23,7 +23,7 @@ Google Cloud, project `protip365dom` (Jack's choice), done 2026-12-30 and checke
 1. Google Drive API is on.
 2. Branding: name ProTip365, support email `defacto365@gmail.com`, home page, privacy and terms links, authorized domain `protip365.com`. No logo, because a logo needs a Google review.
 3. Audience: External, status "In production". Data access: only `.../auth/drive.appdata` (non-sensitive). Google shows that no verification is required for data access.
-4. Two Android clients for `com.defacto365.protip365`: "Google Play" (Play app signing key, SHA-1 `7A:2B:33:E3:0C:1B:8A:BF:66:1E:5E:14:23:38:61:59:91:D7:72:36`) and "test builds" (upload key). A build signed with any other key, such as a debug key, needs its own client.
+4. Two Android clients for `com.defacto365.protip365`: "Google Play" (Play app signing key, SHA-1 `7A:2B:33:E3:0C:1B:8A:BF:66:1E:5E:14:23:38:61:59:91:D7:72:36`) and "test builds" (the old upload key, replaced on 2026-12-30). Apps from Google Play use the first client. A build installed directly, signed with the new upload key (SHA-1 `DC:D5:09:B0:B4:79:82:AB:0A:06:69:C9:5E:89:2E:91:B4:00:01:9B`) or a debug key, needs its own client.
 5. Optional, not done: verify branding. Until then Google does not show the app name on its consent screen.
 
 No client ID or key goes in the code.
@@ -32,9 +32,9 @@ No client ID or key goes in the code.
 
 Recheck both forms before submission. Google's Data safety help page has an entry for apps that upload straight to the user's own Drive. Apple defines "collect" as sending data off the device so that the developer or its partners can access it. DeFacto365 cannot open these backups.
 
-## Wording waiting for Jack's OK
+## Wording, approved by Jack on 2026-12-30
 
-Do not publish before the version is live. The privacy policy, terms and support pages all say records are kept only on the device, in three languages. The support and privacy pages also describe older `.pt365` backups.
+The pages are ready in pull request 32. Do not publish before the version is live. The privacy policy, terms and support pages all say records are kept only on the device, in three languages. The support and privacy pages also describe older `.pt365` backups.
 
 English:
 
@@ -49,6 +49,8 @@ Spanish:
 > **Copia en la nube.** Tus registros permanecen en tu dispositivo, salvo que toques «Crear copia de seguridad». Entonces la aplicación guarda una copia en tu propio iCloud (iPhone) o en una carpeta privada de ProTip365 en tu propio Google Drive (Android). Solo ocurre cuando tocas el botón, o justo antes de restaurar, para conservar una copia de tus registros actuales. La copia contiene tus empleadores, turnos, propinas, ventas, salarios, notas y ajustes. DeFacto365 no la recibe ni puede abrirla. Apple o Google la conserva según sus propias condiciones. El archivo no está protegido con una contraseña aparte. En Android, ProTip365 solo pide a Google acceso a su propia carpeta y la usa únicamente para guardar, mostrar y restaurar tus copias. El uso que ProTip365 hace de la información recibida de las API de Google cumple la Google API Services User Data Policy, incluidos los requisitos de uso limitado. Borrar los registros en la aplicación no elimina las copias en la nube. Puedes eliminarlas en los ajustes de almacenamiento de iCloud o en Google Drive, en Configuración, Gestionar aplicaciones.
 
 ## Must be tested on real phones
+
+Jack backed up and restored on a real iPhone with 3.1.0 (7) on 2026-12-30. The cases below were not reported.
 
 - iPhone: back up, delete the app, reinstall, restore. Repeat on a second iPhone with the same Apple Account, with iCloud Drive off, and in airplane mode.
 - Android: first Google consent, second backup without a prompt, another account, restore on a second phone, airplane mode.
