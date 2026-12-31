@@ -20,7 +20,7 @@
       ],
       [
         "Your data, your responsibility",
-        "Because your records are stored only on your device, you are responsible for keeping your device secure and for making backups (the app provides export tools). We cannot recover data lost through device loss, damage, deletion, or failure to back up."
+        "Because your records are stored only on your device, and in your own iCloud or Google Drive if you make a cloud backup, you are responsible for keeping them secure and for making backups (the app provides export tools). We cannot recover data lost through device loss, damage, deletion, or failure to back up."
       ],
       [
         "Acceptable use",
@@ -57,7 +57,11 @@
       ],
       [
         "Where your data lives",
-        "All information you enter into ProTip365 — including employer names, shift schedules, hours worked, tips, tip-outs, sales figures, payout details, goals, and notes — is stored in an encrypted local database on your device. ProTip365 does not upload these records to ProTip365, Supabase, a cloud-sync service, an analytics provider, or an advertising provider."
+        "All information you enter into ProTip365 — including employer names, shift schedules, hours worked, tips, tip-outs, sales figures, payout details, goals, and notes — is stored in an encrypted local database on your device. The only exception is a cloud backup that you start yourself, described in the next section. Otherwise, ProTip365 does not upload these records to ProTip365, Supabase, a cloud-sync service, an analytics provider, or an advertising provider."
+      ],
+      [
+        "Cloud backup",
+        "Your records stay on your device unless you tap \"Back up my data\". The app then saves a copy to your own iCloud (iPhone) or to a private ProTip365 folder in your own Google Drive (Android). It happens only when you tap, or just before you restore a backup, to keep a copy of your current records. The copy contains your employers, shifts, tips, sales, wages, notes and settings. DeFacto365 does not receive it and cannot open it. Apple or Google stores it under their own terms. The file is not protected by a separate password. On Android, ProTip365 asks Google only for access to its own folder and uses it only to save, list and restore your backups. ProTip365's use of information received from Google APIs follows the Google API Services User Data Policy, including the Limited Use requirements. Erasing records in the app does not delete cloud backups. You can delete them in your iCloud storage settings, or in Google Drive under Settings, Manage apps."
       ],
       [
         "What we collect",
@@ -65,11 +69,11 @@
       ],
       [
         "Exporting your data",
-        "Android version 3.0 exports CSV, PDF summaries, and readable JSON backups from Me. Choose a destination through the system share/save interface. These files contain your records and are not password-encrypted; store and share them carefully. Earlier versions use their Settings export controls."
+        "The app exports CSV, PDF summaries, and readable JSON backups from Me. Choose a destination through the system share/save interface. These files contain your records and are not password-encrypted; store and share them carefully. Earlier versions use their Settings export controls."
       ],
       [
         "Deleting your data",
-        "Android version 3.0 lets you erase this version’s records from Me after confirmation, with a temporary Undo option. This does not cancel purchases, restart the trial, or remove the database retained from an earlier version. Uninstalling the app removes its local storage. Export records you need first. There is no cloud account or server copy to delete."
+        "Android version 3.0 lets you erase this version’s records from Me after confirmation, with a temporary Undo option. This does not cancel purchases, restart the trial, or remove the database retained from an earlier version. Uninstalling the app removes its local storage. Export records you need first. There is no ProTip365 account or copy on our servers to delete. Cloud backups are deleted separately, as described under \"Cloud backup\"."
       ],
       [
         "Purchases",
@@ -102,11 +106,11 @@
     "sections": [
       [
         "Where are my records?",
-        "Your employers, shifts, tips, wages, goals, and settings are stored only in the encrypted ProTip365 database on your device. There is no account or cloud sync. Reinstalling the app or losing the device may lose records that you have not exported or backed up."
+        "Your employers, shifts, tips, wages, goals, and settings are stored in the encrypted ProTip365 database on your device. If you tap \"Back up my data\", a copy also goes to your own iCloud (iPhone) or Google Drive (Android). There is no ProTip365 account and no automatic sync. Reinstalling the app or losing the device may lose records that you have not exported or backed up."
       ],
       [
         "How do I make or restore a backup?",
-        "In Android version 3.0, open Me and save a JSON backup. To restore, select a valid JSON backup and confirm; the app first offers a backup of your current records. Backup restore and exports remain available after trial or paid access ends. JSON files are readable and are not password-encrypted. Earlier versions use Settings → Encrypted backup &amp; restore and password-protected .pt365 files; that format cannot currently be restored through the version 3.0 JSON picker."
+        "From version 3.1, open Me and tap Back up my data. The backup goes to your own iCloud (iPhone) or Google Drive (Android). To restore, tap Restore a backup, choose a date, and confirm. The app first saves a copy of your current records, then replaces them. You can also save a JSON file by hand and restore it with Restore from a file. Backup restore and exports remain available after trial or paid access ends. JSON files are readable and are not password-encrypted. Earlier versions use Settings → Encrypted backup &amp; restore and password-protected .pt365 files; that format cannot currently be restored in version 3.0 or later."
       ],
       [
         "How do purchases work?",
