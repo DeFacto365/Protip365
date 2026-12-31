@@ -14,14 +14,19 @@
       "usesIcloudStorage": true,
       "appleTeamId": "2VNLA63QB4",
       "infoPlist": {
-        "CFBundleAllowMixedLocalizations": true
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleLocalizations": [
+          "en",
+          "fr",
+          "es"
+        ]
       },
       "privacyManifests": {
         "NSPrivacyTracking": false,
         "NSPrivacyTrackingDomains": [],
         "NSPrivacyCollectedDataTypes": []
       },
-      "buildNumber": "7"
+      "buildNumber": "8"
     },
     "android": {
       "adaptiveIcon": {
@@ -92,6 +97,23 @@
     },
     "updates": {
       "url": "https://u.expo.dev/c1a2f4a8-14ee-4093-a4ee-a96bbe9317e2"
+    },
+    "locales": {
+      "en": {
+        "ios": {
+          "NSFaceIDUsageDescription": "Allow ProTip365 to use Face ID to unlock your private records."
+        }
+      },
+      "fr": {
+        "ios": {
+          "NSFaceIDUsageDescription": "Permettez à ProTip365 d’utiliser Face ID pour déverrouiller vos données privées."
+        }
+      },
+      "es": {
+        "ios": {
+          "NSFaceIDUsageDescription": "Permite que ProTip365 use Face ID para desbloquear tus registros privados."
+        }
+      }
     }
   }
 }
