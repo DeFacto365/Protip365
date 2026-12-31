@@ -1,0 +1,40 @@
+{
+  "version": "3.1.0",
+  "note": "Submitted to App Review with build 8 on 2026-12-31 00:05 Toronto, automatic release. whatsNew per language; descriptionReplacements are the only description changes from 3.0.3.",
+  "whatsNew": {
+    "en-US": "One tap now backs up your data to your own iCloud. On a new iPhone, sign in with the same Apple Account and pick a backup by date to restore it. You can still save a backup file yourself. Nothing is saved to iCloud unless you tap, or just before you restore, to keep a copy of your current records.",
+    "fr-CA": "Un seul toucher sauvegarde maintenant tes données dans ton propre iCloud. Sur un nouvel iPhone, connecte-toi au même compte Apple et choisis une sauvegarde par date pour la restaurer. Tu peux toujours enregistrer un fichier toi-même. Rien ne va dans iCloud sans que tu touches le bouton, sauf une copie de tes données actuelles juste avant une restauration.",
+    "es-ES": "Ahora un solo toque guarda tus datos en tu propio iCloud. En un iPhone nuevo, inicia sesión con la misma cuenta de Apple y elige una copia por fecha para restaurarla. También puedes seguir guardando un archivo. Nada se guarda en iCloud sin que toques el botón, salvo una copia de tus datos actuales justo antes de restaurar.",
+    "es-MX": "Ahora un solo toque guarda tus datos en tu propio iCloud. En un iPhone nuevo, inicia sesión con la misma cuenta de Apple y elige una copia por fecha para restaurarla. También puedes seguir guardando un archivo. Nada se guarda en iCloud sin que toques el botón, salvo una copia de tus datos actuales justo antes de restaurar."
+  },
+  "descriptionReplacements": {
+    "en-US": [
+      [
+        "Save a backup file and restore it when changing phones. Your records stay on your device unless you choose to share or export them.",
+        "Back up to your own iCloud with one tap and restore it on a new iPhone. You can also save a backup file. Your records stay on your device unless you choose to back them up, share or export them."
+      ]
+    ],
+    "fr-CA": [
+      [
+        "Sauvegarde tes données dans un fichier et restaure-les lorsque tu changes de téléphone. Tes données restent sur ton appareil, sauf si tu choisis de les partager ou de les exporter.",
+        "Sauvegarde tes données dans ton propre iCloud d’un seul toucher et restaure-les sur un nouvel iPhone. Tu peux aussi enregistrer un fichier de sauvegarde. Tes données restent sur ton appareil, sauf si tu choisis de les sauvegarder dans ton iCloud, de les partager ou de les exporter."
+      ]
+    ],
+    "es-MX": [
+      [
+        "Guarda una copia de seguridad y restáurala al cambiar de teléfono. Guarda ese archivo en un lugar seguro, porque no podemos recuperar tus registros por ti.",
+        "Guarda una copia de seguridad en tu propio iCloud con un toque y restáurala al cambiar de iPhone. También puedes guardar un archivo. No podemos recuperar tus registros por ti."
+      ],
+      [
+        "Tus datos se quedan en tu teléfono, salvo que decidas compartirlos o exportarlos.",
+        "Tus datos se quedan en tu teléfono, salvo que decidas guardarlos en tu iCloud, compartirlos o exportarlos."
+      ]
+    ],
+    "es-ES": [
+      [
+        "Guarda una copia de seguridad y restáurala al cambiar de teléfono. Los datos permanecen en tu dispositivo salvo que decidas compartirlos o exportarlos.",
+        "Guarda una copia de seguridad en tu propio iCloud con un toque y restáurala en un iPhone nuevo. También puedes guardar un archivo. Los datos permanecen en tu dispositivo salvo que decidas guardarlos en tu iCloud, compartirlos o exportarlos."
+      ]
+    ]
+  }
+}

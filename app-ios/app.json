@@ -3,7 +3,7 @@
     "name": "ProTip365",
     "slug": "protip365",
     "scheme": "protip365",
-    "version": "3.0.3",
+    "version": "3.1.0",
     "primaryColor": "#3F2A22",
     "orientation": "default",
     "icon": "./assets/icon.png",
@@ -11,16 +11,22 @@
     "ios": {
       "supportsTablet": true,
       "bundleIdentifier": "com.protip365.monthly",
+      "usesIcloudStorage": true,
       "appleTeamId": "2VNLA63QB4",
       "infoPlist": {
-        "CFBundleAllowMixedLocalizations": true
+        "CFBundleAllowMixedLocalizations": true,
+        "CFBundleLocalizations": [
+          "en",
+          "fr",
+          "es"
+        ]
       },
       "privacyManifests": {
         "NSPrivacyTracking": false,
         "NSPrivacyTrackingDomains": [],
         "NSPrivacyCollectedDataTypes": []
       },
-      "buildNumber": "6"
+      "buildNumber": "8"
     },
     "android": {
       "adaptiveIcon": {
@@ -59,6 +65,7 @@
       ],
       "expo-secure-store",
       "expo-localization",
+      "expo-document-picker",
       "@react-native-community/datetimepicker",
       "expo-sharing",
       [
@@ -90,6 +97,23 @@
     },
     "updates": {
       "url": "https://u.expo.dev/c1a2f4a8-14ee-4093-a4ee-a96bbe9317e2"
+    },
+    "locales": {
+      "en": {
+        "ios": {
+          "NSFaceIDUsageDescription": "Allow ProTip365 to use Face ID to unlock your private records."
+        }
+      },
+      "fr": {
+        "ios": {
+          "NSFaceIDUsageDescription": "Permettez à ProTip365 d’utiliser Face ID pour déverrouiller vos données privées."
+        }
+      },
+      "es": {
+        "ios": {
+          "NSFaceIDUsageDescription": "Permite que ProTip365 use Face ID para desbloquear tus registros privados."
+        }
+      }
     }
   }
 }
